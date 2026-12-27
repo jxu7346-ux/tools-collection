@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ja-bday-1",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "敬語禮貌",
+    "title": "給長輩／同事的生日祝福",
+    "variables": ["對象"],
+    "template": "{對象}さん、お誕生日おめでとうございます！笑顔あふれる素敵な一年になりますようにお祈り申し上げます。",
+    "translation": "{對象}，祝您生日快樂！衷心祝願您新的一年充滿笑容、美好順遂。"
+  },
+  {
+    "id": "ja-newyear-1",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "商業賀年",
+    "title": "日本新年問候（明けましておめでとう）",
+    "variables": ["對象"],
+    "template": "{對象}様、明けましておめでとうございます。旧年中は大変お世話になりました。本年もどうぞよろしくお願いいたします。",
+    "translation": "{對象} 您好，恭賀新禧！過去一年承蒙您的多方照顧，今年也請多多指教。"
+  },
+  {
+    "id": "ja-career-1",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "敬語祝賀",
+    "title": "恭喜升遷／榮升",
+    "variables": ["對象"],
+    "template": "{對象}さん、ご昇進おめでとうございます！今後のますますのご活躍を心よりお祈りしております。",
+    "translation": "恭喜 {對象} 榮升！衷心祝願您今後在職場上有更加輝煌的發展。"
+  },
+  {
+    "id": "ja-wedding-1",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "親友祝福",
+    "title": "新婚快樂（柔和禮貌）",
+    "variables": ["對象"],
+    "template": "{對象}さん、ご結婚おめでとうございます！お二人の末永いお幸せを心から願っています。",
+    "translation": "恭喜 {對象} 新婚快樂！打從心底祝願你們兩位永遠幸福美滿。"
+  },
+  {
+    "id": "ja-bday-2",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "輕鬆好友",
+    "title": "給好朋友的生日短訊",
+    "variables": ["對象"],
+    "template": "{對象}、お誕生日おめでとう！今年もたくさん笑って、最高の1年にしようね。",
+    "translation": "{對象}，生日快樂！今年也要一起大笑，過一個最棒的一年喔。"
+  },
+  {
+    "id": "ja-bday-3",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "溫馨體貼",
+    "title": "祝願身體健康的生日祝福",
+    "variables": ["對象"],
+    "template": "{對象}さん、お誕生日おめでとうございます。お体には気をつけて、健やかな一年をお過ごしください。",
+    "translation": "祝 {對象} 生日快樂。請多保重身體，願您度過健康平安的一年。"
+  },
+  {
+    "id": "ja-bday-4",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "俏皮可愛",
+    "title": "輕鬆幽默的生日問候",
+    "variables": ["對象"],
+    "template": "{對象}、ハッピーバースデー！年齢は気にせず、今日は思いっきりケーキを食べて楽しんでね！",
+    "translation": "{對象}，生日快樂！別在意歲數了，今天盡情吃蛋糕、好好享受吧！"
+  },
+  {
+    "id": "ja-holiday-2",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "溫暖祝福",
+    "title": "聖誕節祝福",
+    "variables": ["對象"],
+    "template": "{對象}さん、メリークリスマス！温かくて幸せいっぱいのクリスマスになりますように。",
+    "translation": "{對象}，聖誕快樂！願您度過一個溫暖又充滿幸福的聖誕節。"
+  },
+  {
+    "id": "ja-holiday-3",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "禮貌寒暄",
+    "title": "歲末感謝問候",
+    "variables": ["對象"],
+    "template": "{對象}さん、今年も本当にお世話になりました。どうぞ良いお年をお迎えください。",
+    "translation": "{對象}，今年真的承蒙您多方照顧了。預祝您迎接美好的一年。"
+  },
+  {
+    "id": "ja-holiday-4",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "清爽問候",
+    "title": "暑期／夏季問候（暑中見舞い）",
+    "variables": ["對象"],
+    "template": "{對象}さん、暑い日が続きますがお変わりありませんか？夏バテに気をつけてお過ごしください。",
+    "translation": "{對象}，最近持續炎熱，您一切還好嗎？請小心別中暑了。"
+  },
+  {
+    "id": "ja-holiday-5",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "親友祝福",
+    "title": "情人節／心意表達",
+    "variables": ["對象"],
+    "template": "{對象}、いつもありがとう！ハッピーバレンタイン、素敵な一日にしてね。",
+    "translation": "{對象}，一直以來謝謝你！情人節快樂，祝你有美好的一天。"
+  },
+  {
+    "id": "ja-career-2",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "鼓勵打氣",
+    "title": "轉職／新環境祝福",
+    "variables": ["對象"],
+    "template": "{對象}さん、新しい職場でのご活躍を応援しています！無理をしすぎず頑張ってくださいね。",
+    "translation": "為 {對象} 在新職場的發展加油！別太勉強自己，一起努力吧。"
+  },
+  {
+    "id": "ja-career-3",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "敬重祝福",
+    "title": "榮退／離職祝福",
+    "variables": ["對象"],
+    "template": "{對象}さん、長年のご尽力本当にお疲れ様でした。これからはご自身の時間を楽しんでください。",
+    "translation": "{對象}，長久以來的付出真的辛苦了。今後請盡情享受屬於自己的時間吧。"
+  },
+  {
+    "id": "ja-career-4",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "專業肯定",
+    "title": "專案完成致意",
+    "variables": ["對象"],
+    "template": "{對象}さん、プロジェクトの成功おめでとうございます！いつも丁寧なサポートに感謝しています。",
+    "translation": "恭喜 {對象} 專案圓滿成功！一直很感謝您細心的協助與支持。"
+  },
+  {
+    "id": "ja-career-5",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "商業祝賀",
+    "title": "開店／創業祝賀",
+    "variables": ["對象"],
+    "template": "{對象}様、ご開業おめでとうございます。貴店のますますのご発展とご繁盛を心よりお祈り申し上げます。",
+    "translation": "恭喜 {對象} 開業大吉！衷心祝願貴店生意興隆、蒸蒸日上。"
+  },
+  {
+    "id": "ja-wedding-2",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "典雅正式",
+    "title": "正式婚禮賀詞",
+    "variables": ["對象"],
+    "template": "{對象}様、ご結婚誠におめでとうございます。笑顔の絶えない温かいご家庭を築かれますようお祈りいたします。",
+    "translation": "誠摯恭喜 {對象} 新婚誌喜！祝願兩位建立一個笑聲不斷的溫暖家庭。"
+  },
+  {
+    "id": "ja-wedding-3",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "溫馨祝福",
+    "title": "結婚週年祝福",
+    "variables": ["對象"],
+    "template": "{對象}さん、結婚記念日おめでとうございます！これからも仲良く素敵な時間を重ねてくださいね。",
+    "translation": "祝 {對象} 結婚週年快樂！願你們今後也繼續恩愛、累積更多美好的時光。"
+  },
+  {
+    "id": "ja-wedding-4",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "喜悅分享",
+    "title": "訂婚／求婚成功祝賀",
+    "variables": ["對象"],
+    "template": "{對象}さん、ご婚約おめでとうございます！お二人の門出を心よりお祝い申し上げます。",
+    "translation": "恭喜 {對象} 訂婚！衷心為兩位即將開啟的新人生旅程獻上祝福。"
+  },
+  {
+    "id": "ja-milestone-1",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "驕傲肯定",
+    "title": "畢業典禮祝賀",
+    "variables": ["對象"],
+    "template": "{對象}さん、ご卒業おめでとうございます！新しい世界でも自分らしく輝いてくださいね。",
+    "translation": "恭喜 {對象} 畢業快樂！在全新的世界裡也要做自己、閃閃發光喔。"
+  },
+  {
+    "id": "ja-milestone-2",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "暖心祝福",
+    "title": "搬家／新居落成祝福",
+    "variables": ["對象"],
+    "template": "{對象}さん、お引っ越しおめでとうございます！新しいお家でも笑顔あふれる毎日になりますように。",
+    "translation": "恭喜 {對象} 喬遷之喜！願你在新家每一天都充滿笑容。"
+  },
+  {
+    "id": "ja-milestone-3",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "喜悅分享",
+    "title": "新生兒誕生祝福",
+    "variables": ["對象"],
+    "template": "{對象}さん、ご出産おめでとうございます！赤ちゃんの健やかな成長を心よりお祈りしています。",
+    "translation": "恭喜 {對象} 喜獲麟兒／千金！衷心祝願寶寶平安健康長大。"
+  },
+  {
+    "id": "ja-care-1",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "溫柔陪伴",
+    "title": "早日康復慰問",
+    "variables": ["對象"],
+    "template": "{對象}さん、お大事になさってください。ゆっくり休んで、一日も早く元気になられますように。",
+    "translation": "{對象}，請多保重身體。好好休息，祝您早日康復。"
+  },
+  {
+    "id": "ja-care-2",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "誠摯謝意",
+    "title": "感謝對方即時幫忙",
+    "variables": ["對象"],
+    "template": "{對象}さん、先日は助けていただき本当にありがとうございました。おかげさまでとても心強かったです。",
+    "translation": "{對象}，前幾天真的非常感謝您的幫忙。有您在真的讓人安心許多。"
+  },
+  {
+    "id": "ja-care-3",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "鼓勵打氣",
+    "title": "考試／挑戰打氣",
+    "variables": ["對象"],
+    "template": "{對象}ならきっと大丈夫！これまでの努力を信じて、当日は落ち着いて力を発揮してね。",
+    "translation": "如果是 {對象} 的話一定沒問題！相信自己至今的努力，當天穩住心態好好發揮喔。"
+  }
+]

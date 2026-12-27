@@ -1,0 +1,242 @@
+[
+  {
+    "id": "en-bday-1",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "親友暖心",
+    "title": "簡單真誠的生日祝福",
+    "variables": ["對象"],
+    "template": "Happy Birthday, {對象}! Wishing you a wonderful year ahead filled with health, joy, and exciting new adventures.",
+    "translation": "生日快樂，{對象}！願接下來的這一年充滿健康、喜樂與精彩的新冒險。"
+  },
+  {
+    "id": "en-newyear-1",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "通用禮貌",
+    "title": "新年快樂賀詞",
+    "variables": ["對象"],
+    "template": "Happy New Year, {對象}! May the coming year bring you peace, prosperity, and great success in everything you do.",
+    "translation": "新年快樂，{對象}！願新的一年為你帶來平安、順遂，做什麼事都能大放異彩。"
+  },
+  {
+    "id": "en-career-1",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "專業肯定",
+    "title": "恭喜升遷／轉職",
+    "variables": ["對象"],
+    "template": "Congratulations on your well-deserved promotion, {對象}! Wishing you continued success in your new role.",
+    "translation": "恭喜 {對象} 榮獲這份實至名歸的升遷！祝你在新崗位上持續發光發熱。"
+  },
+  {
+    "id": "en-wedding-1",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "溫馨祝福",
+    "title": "新婚賀卡短句",
+    "variables": ["對象"],
+    "template": "Wishing you both a lifetime of love, laughter, and happiness together, {對象}! Congratulations on your wedding.",
+    "translation": "祝 {對象} 兩位相守一生，愛意滿滿、笑聲不斷、永遠幸福！新婚誌喜。"
+  },
+  {
+    "id": "en-bday-2",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "俏皮幽默",
+    "title": "輕鬆幽默的生日問候",
+    "variables": ["對象"],
+    "template": "Happy Birthday, {對象}! Don't count the candles—just enjoy the cake and keep shining.",
+    "translation": "生日快樂，{對象}！別管蠟燭有幾根了，專心吃蛋糕、繼續閃閃發亮吧。"
+  },
+  {
+    "id": "en-bday-3",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "職場禮貌",
+    "title": "同事／主管生日祝福",
+    "variables": ["對象"],
+    "template": "Wishing you a very happy birthday, {對象}! Thank you for your leadership and support all year long.",
+    "translation": "祝 {對象} 生日大快樂！謝謝你一整年來的帶領與支持。"
+  },
+  {
+    "id": "en-bday-4",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "深情陪伴",
+    "title": "摯友／伴侶生日寄語",
+    "variables": ["對象"],
+    "template": "Happy Birthday, {對象}! Every moment with you makes life brighter, and I am so grateful for you.",
+    "translation": "生日快樂，{對象}！有你在的每個時刻都讓生活更亮眼，真的很謝謝你。"
+  },
+  {
+    "id": "en-holiday-2",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "溫暖祝福",
+    "title": "聖誕節祝福",
+    "variables": ["對象"],
+    "template": "Merry Christmas, {對象}! May your home be filled with warmth, comfort, and cherished memories.",
+    "translation": "聖誕快樂，{對象}！願你的家裡充滿溫暖、自在與值得珍藏的回憶。"
+  },
+  {
+    "id": "en-holiday-3",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "感恩問候",
+    "title": "感恩節感謝詞",
+    "variables": ["對象"],
+    "template": "Happy Thanksgiving, {對象}! I am truly thankful for your kindness, generosity, and friendship.",
+    "translation": "感恩節快樂，{對象}！真心感謝你的善良、大方與一路相伴的情誼。"
+  },
+  {
+    "id": "en-holiday-4",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "清新祝福",
+    "title": "復活節／春分問候",
+    "variables": ["對象"],
+    "template": "Happy Easter, {對象}! Wishing you a season of renewal, sunshine, and fresh beginnings.",
+    "translation": "復活節快樂，{對象}！願這個季節帶給你煥然一新的能量、陽光與好開始。"
+  },
+  {
+    "id": "en-holiday-5",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "歡樂派對",
+    "title": "跨年倒數祝福",
+    "variables": ["對象"],
+    "template": "Cheers to a brand-new chapter, {對象}! May tonight spark big dreams and unforgettable celebrations.",
+    "translation": "敬全新的篇章，{對象}！願今晚點亮遠大夢想，留下難忘的慶祝時刻。"
+  },
+  {
+    "id": "en-career-2",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "鼓勵打氣",
+    "title": "新工作首日加油",
+    "variables": ["對象"],
+    "template": "Best of luck on your first day, {對象}! You are going to do amazing things on this new team.",
+    "translation": "祝 {對象} 新工作第一天一切順利！你在新團隊裡一定會表現得很棒。"
+  },
+  {
+    "id": "en-career-3",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "敬重祝福",
+    "title": "榮退祝福賀詞",
+    "variables": ["對象"],
+    "template": "Happy retirement, {對象}! Thank you for your dedication, and enjoy every bit of your well-earned freedom.",
+    "translation": "祝 {對象} 榮退愉快！謝謝你一直以來的付出，好好享受這份得來不易的自在。"
+  },
+  {
+    "id": "en-career-4",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "專業肯定",
+    "title": "專案里程碑祝賀",
+    "variables": ["對象"],
+    "template": "Congrats on launching the project, {對象}! Your hard work and precision really paid off.",
+    "translation": "恭喜 {對象} 專案順利上線！你的努力與細心終於有了漂亮的回報。"
+  },
+  {
+    "id": "en-career-5",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "支持同行",
+    "title": "創業開張祝福",
+    "variables": ["對象"],
+    "template": "Congratulations on opening your business, {對象}! Wishing you steady growth, loyal customers, and bold ideas.",
+    "translation": "恭喜 {對象} 開幕大吉！祝事業穩健成長、客源源源不絕、創意大膽落地。"
+  },
+  {
+    "id": "en-wedding-2",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "典雅正式",
+    "title": "正式婚禮祝賀",
+    "variables": ["對象"],
+    "template": "Warmest congratulations on your marriage, {對象}! May your partnership grow deeper with every passing year.",
+    "translation": "向 {對象} 獻上最誠摯的新婚祝福！願你們的默契與感情隨歲月愈加深厚。"
+  },
+  {
+    "id": "en-wedding-3",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "歡喜祝福",
+    "title": "訂婚喜訊賀詞",
+    "variables": ["對象"],
+    "template": "So thrilled to hear your engagement news, {對象}! Wishing you both a joyful countdown to the big day.",
+    "translation": "聽到 {對象} 訂婚的好消息真的好開心！祝你們在迎向大日子前天天都甜滋滋。"
+  },
+  {
+    "id": "en-wedding-4",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "溫馨祝福",
+    "title": "結婚週年祝福",
+    "variables": ["對象"],
+    "template": "Happy anniversary, {對象}! Here is to another year of teamwork, patience, and everyday romance.",
+    "translation": "結婚週年快樂，{對象}！願接下來的一年依舊互相扶持、有耐心，也保有日常浪漫。"
+  },
+  {
+    "id": "en-milestone-1",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "驕傲肯定",
+    "title": "畢業典禮祝賀",
+    "variables": ["對象"],
+    "template": "Congratulations on your graduation, {對象}! The world is ready for your talent and curiosity.",
+    "translation": "恭喜 {對象} 畢業快樂！這個世界正等著你的才華與好奇心去探索。"
+  },
+  {
+    "id": "en-milestone-2",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "暖心祝福",
+    "title": "新居入厝祝福",
+    "variables": ["對象"],
+    "template": "Congratulations on your new home, {對象}! May every room be filled with peace, warmth, and good company.",
+    "translation": "恭喜 {對象} 喬遷之喜！願每個角落都裝滿平靜、暖意與好陪伴。"
+  },
+  {
+    "id": "en-milestone-3",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "喜悅分享",
+    "title": "新生兒報喜祝福",
+    "variables": ["對象"],
+    "template": "Welcome to parenthood, {對象}! Wishing your growing family restful nights and endless cuddles.",
+    "translation": "歡迎 {對象} 正式升格爸媽！願你們一家子有睡得飽的夜晚，也有抱不完的幸福。"
+  },
+  {
+    "id": "en-care-1",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "溫柔陪伴",
+    "title": "早日康復慰問",
+    "variables": ["對象"],
+    "template": "Sending you healing thoughts, {對象}! Please take all the rest you need and recover soon.",
+    "translation": "把滿滿的祝福送給 {對象}！請放心好好休息，祝你早日康復。"
+  },
+  {
+    "id": "en-care-2",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "誠摯謝意",
+    "title": "即時幫忙致謝",
+    "variables": ["對象"],
+    "template": "Thank you so much for stepping in, {對象}! Your help made a stressful day feel manageable.",
+    "translation": "太感謝 {對象} 及时伸出援手了！有你幫忙，原本緊繃的一天瞬間好過許多。"
+  },
+  {
+    "id": "en-care-3",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "鼓勵打氣",
+    "title": "考試／挑戰打氣",
+    "variables": ["對象"],
+    "template": "You've got this, {對象}! Trust your preparation, stay calm, and give it your best shot.",
+    "translation": "你可以的，{對象}！相信自己的準備，穩住心態，盡力發揮就夠了。"
+  }
+]

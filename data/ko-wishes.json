@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ko-bday-1",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "敬語溫暖",
+    "title": "給朋友／同事的韓文生日祝福",
+    "variables": ["對象"],
+    "template": "{對象}님, 생일 진심으로 축하드립니다! 올 한 해도 건강하고 행복한 일만 가득하시길 바랍니다.",
+    "translation": "{對象}，真心祝你生日快樂！希望今年一整年也都充滿健康與幸福。"
+  },
+  {
+    "id": "ko-newyear-1",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "通用敬語",
+    "title": "韓文新年快樂（새해 복 많이）",
+    "variables": ["對象"],
+    "template": "{對象}님, 새해 복 많이 받으세요! 새해에도 건강하시고 원하시는 모든 일 이루시길 응원합니다.",
+    "translation": "{對象}，祝你新年快樂、福氣滿滿！新的一年也祝你身體健康，想做的事都能順利達成。"
+  },
+  {
+    "id": "ko-career-1",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "專業祝賀",
+    "title": "恭喜升遷／順利就業",
+    "variables": ["對象"],
+    "template": "{對象}님, 승진을 진심으로 축하드립니다! 앞으로도 더 멋진 활약 기대하겠습니다.",
+    "translation": "{對象}，真心恭喜你升遷！期待你未來繼續有更亮眼的表現。"
+  },
+  {
+    "id": "ko-wedding-1",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "溫馨禮貌",
+    "title": "韓文結婚祝賀短句",
+    "variables": ["對象"],
+    "template": "{對象}님, 결혼을 진심으로 축하드립니다! 두 분의 앞날에 항상 사랑과 행복이 가득하길 기원합니다.",
+    "translation": "{對象}，真心恭喜你們結婚！祝願兩位未來的日子永遠充滿愛與幸福。"
+  },
+  {
+    "id": "ko-bday-2",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "親切自然",
+    "title": "給摯友的韓文生日訊息",
+    "variables": ["對象"],
+    "template": "{對象}아, 생일 너무 축하해! 맛있는 거 많이 먹고 오늘 하루 제일 행복하게 보내.",
+    "translation": "{對象}，生日快樂呀！多吃點好吃的，祝你今天過得最幸福。"
+  },
+  {
+    "id": "ko-bday-3",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "正式敬語",
+    "title": "給長輩／主管的生日問候",
+    "variables": ["對象"],
+    "template": "{對象}님, 탄신을 진심으로 축하드립니다. 늘 건강하시고 평안한 나날 보내시길 바랍니다.",
+    "translation": "{對象}，衷心祝賀您壽辰。願您常保健康，度過平安順心的每一天。"
+  },
+  {
+    "id": "ko-holiday-2",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "溫馨通用",
+    "title": "中秋節／秋夕問候",
+    "variables": ["對象"],
+    "template": "{對象}님, 풍요롭고 따뜻한 한가위 보내세요! 가족들과 행복한 시간 되시길 바랍니다.",
+    "translation": "{對象}，祝你度過豐盛溫暖的中秋節！願你與家人共享幸福時光。"
+  },
+  {
+    "id": "ko-holiday-3",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "輕鬆祝福",
+    "title": "聖誕節與年末問候",
+    "variables": ["對象"],
+    "template": "{對象}님, 메리 크리스마스! 올 한 해 수고 많으셨고 따뜻한 연말 보내세요.",
+    "translation": "{對象}，聖誕快樂！今年一年辛苦了，祝你度過溫暖的年末。"
+  },
+  {
+    "id": "ko-career-2",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "鼓勵敬語",
+    "title": "恭喜錄取／新職報到",
+    "variables": ["對象", "公司"],
+    "template": "{對象}님, {公司} 입사를 진심으로 축하드립니다! 새로운 시작을 힘차게 응원합니다.",
+    "translation": "{對象}，真心恭喜你進入{公司}任職！全力為你的新起點加油。"
+  },
+  {
+    "id": "ko-career-3",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "商務禮貌",
+    "title": "專案順利完成祝賀",
+    "variables": ["對象"],
+    "template": "{對象}님, 프로젝트 성공적인 마무리를 축하드립니다. 그동안 노고에 깊이 감사드립니다.",
+    "translation": "{對象}，恭喜專案圓滿完成！非常感謝這段時間的辛勞付出。"
+  },
+  {
+    "id": "ko-career-4",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "誠摯祝福",
+    "title": "同事離職／轉職祝福",
+    "variables": ["對象"],
+    "template": "{對象}님, 그동안 함께 일할 수 있어 영광이었습니다. 새로운 길에서도 행운이 가득하길 바랍니다.",
+    "translation": "{對象}，能一起共事非常榮幸。祝你在新的道路上也充滿好運。"
+  },
+  {
+    "id": "ko-wedding-2",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "典雅敬語",
+    "title": "無法出席婚禮的祝賀詞",
+    "variables": ["對象"],
+    "template": "{對象}님, 직접 찾아뵙지 못해 죄송하지만 결혼을 진심으로 축하드립니다. 백년해로하시길 바랍니다.",
+    "translation": "{對象}，很遺憾無法親自到場，仍衷心恭喜結婚。祝願白頭偕老。"
+  },
+  {
+    "id": "ko-wedding-3",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "歡喜自然",
+    "title": "祝賀訂婚／準備結婚",
+    "variables": ["對象"],
+    "template": "{對象}님, 약혼 소식 듣고 너무 기뻤어요! 결혼 준비도 즐겁게 잘 해나가시길 응원합니다.",
+    "translation": "{對象}，聽到訂婚的消息好開心！也祝你們籌備婚禮的過程順利又愉快。"
+  },
+  {
+    "id": "ko-milestone-1",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "誠摯敬語",
+    "title": "恭喜畢業與展開新篇章",
+    "variables": ["對象"],
+    "template": "{對象}님, 졸업을 진심으로 축하드립니다! 배움의 시간을 바탕으로 더 큰 세상에서 빛나시길 바랍니다.",
+    "translation": "{對象}，真心恭喜畢業！願你帶著所學，在更廣闊的世界發光發熱。"
+  },
+  {
+    "id": "ko-milestone-2",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "溫馨祝福",
+    "title": "喬遷／新居入厝祝賀",
+    "variables": ["對象"],
+    "template": "{對象}님, 이사 축하드립니다! 새집에서 웃음과 복이 끊이지 않는 가정 이루시길 바랍니다.",
+    "translation": "{對象}，恭喜搬家！祝你在新家建立笑聲與福氣不斷的家庭。"
+  },
+  {
+    "id": "ko-milestone-3",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "喜悅敬語",
+    "title": "生子／彌月喜訊祝賀",
+    "variables": ["對象"],
+    "template": "{對象}님, 출산을 진심으로 축하드립니다! 아기와 함께 건강하고 행복한 시간 보내세요.",
+    "translation": "{對象}，真心恭喜喜獲麟兒／千金！祝你與寶寶一起度過健康幸福的時光。"
+  },
+  {
+    "id": "ko-milestone-4",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "商務祝福",
+    "title": "開店／創業開幕祝賀",
+    "variables": ["對象", "店名"],
+    "template": "{對象}님, {店名} 개업을 축하드립니다! 번창하시고 늘 손님들로 가득하시길 기원합니다.",
+    "translation": "{對象}，恭喜{店名}開幕！祝生意興隆、高朋滿座。"
+  },
+  {
+    "id": "ko-care-1",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "體貼敬語",
+    "title": "慰問生病／住院康復",
+    "variables": ["對象"],
+    "template": "{對象}님, 얼른 쾌차하시길 바랍니다. 무리하지 마시고 충분히 쉬면서 회복하세요.",
+    "translation": "{對象}，祝你早日康復。先別勉強，好好休息調養身體。"
+  },
+  {
+    "id": "ko-care-2",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "感謝敬語",
+    "title": "日常幫忙致謝",
+    "variables": ["對象"],
+    "template": "{對象}님, 세심하게 챙겨 주셔서 정말 감사합니다. 덕분에 큰 도움이 되었습니다.",
+    "translation": "{對象}，非常感謝你細心的照應，有你幫忙真的幫了大忙。"
+  },
+  {
+    "id": "ko-care-3",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "打氣自然",
+    "title": "考試／重要面試加油",
+    "variables": ["對象"],
+    "template": "{對象}님, 그동안 준비하신 만큼 좋은 결과 있으실 거예요. 끝까지 파이팅입니다!",
+    "translation": "{對象}，相信你付出這麼多努力一定會有好結果。撐到最後，加油！"
+  },
+  {
+    "id": "ko-care-4",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "溫柔關懷",
+    "title": "低潮時的陪伴與安慰",
+    "variables": ["對象"],
+    "template": "{對象}님, 요즘 많이 힘드셨죠. 언제든 이야기 나눌 수 있으니 혼자 너무 끌어안지 마세요.",
+    "translation": "{對象}，最近辛苦了吧。隨時都可以聊聊，別一個人把所有事都往心裡扛。"
+  },
+  {
+    "id": "ko-care-5",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "禮貌感謝",
+    "title": "收到禮物／招待致謝",
+    "variables": ["對象"],
+    "template": "{對象}님, 정성 담긴 선물 정말 감사합니다. 소중히 잘 사용하겠습니다.",
+    "translation": "{對象}，非常感謝你用心準備的禮物，我會好好珍惜使用的。"
+  },
+  {
+    "id": "ko-holiday-4",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "溫暖敬語",
+    "title": "父母節／雙親節問候",
+    "variables": ["對象"],
+    "template": "{對象}님, 언제나 변함없는 사랑과 헌신에 감사드립니다. 존경하고 사랑합니다.",
+    "translation": "{對象}，感謝您一直以來不變的愛與付出，敬愛並感謝您。"
+  },
+  {
+    "id": "ko-career-5",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "敬意祝福",
+    "title": "榮退／退休祝福",
+    "variables": ["對象"],
+    "template": "{對象}님, 긴 세월 동안 쌓아 올리신 업적에 박수를 보냅니다. 제2의 인생도 멋지게 펼치시길 바랍니다.",
+    "translation": "{對象}，為您多年累積的成就獻上掌聲。祝您的人生第二春也精彩展開。"
+  }
+]
