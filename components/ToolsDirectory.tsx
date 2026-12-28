@@ -9,7 +9,7 @@ export function ToolsDirectory() {
       <header className="mb-6">
         <div className="flex gap-2 items-center">
           <Toolbox className="h-4 w-4" />
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">所有工具</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-300">所有工具</h1>
         </div>
         <p className="mt-1 text-sm text-slate-600">
           免登入、開箱即用，持續新增各種可複製工具。
@@ -17,7 +17,7 @@ export function ToolsDirectory() {
       </header>
   {/* 文字複製*/}
   <h2 id="word-copy"
-  className="mt-20 mb-4 scroll-mt-24 flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900">
+  className="mt-20 mb-4 scroll-mt-24 flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-300">
     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
       <MessageSquareQuote className="h-4 w-4" />
     </span>
@@ -78,7 +78,7 @@ export function ToolsDirectory() {
 
 
   {/* 貼圖複製*/}
-  <h2  className="mt-20 mb-4 scroll-mt-24 flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900">
+  <h2  id="sticker-copy" className="mt-20 mb-4 scroll-mt-24 flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-300">
     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
     <Sticker className="h-4 w-4" />
   </span>貼圖複製工具</h2>

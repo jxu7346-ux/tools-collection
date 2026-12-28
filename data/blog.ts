@@ -9,6 +9,60 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-use-festival-svg-stickers",
+    date: "2026-12-28",
+    category: "工具使用教學",
+    title: "節慶 SVG 貼圖庫使用教學",
+    excerpt: `<div id="festivalStickerIntroduction" class="space-y-6 text-sm leading-relaxed text-slate-600">
+  <p>
+    想在節日或日常聊天時快速丟出可愛的企鵝貼圖，又不想自己存圖床、怕外部連結失效？<strong>叮鈴百寶箱</strong>的<strong>SVG 貼圖庫</strong>採用純向量 SVG 渲染（免外部圖檔托管），搭配<strong>一鍵複製圖片</strong>、<strong>PNG 下載</strong>與<strong>100% 本地儲存</strong>，打開就能挑圖貼上。
+  </p>
+
+  <section class="space-y-2">
+    <h2 class="text-base font-semibold text-slate-900">3 步驟完成一鍵複製與分享</h2>
+    <ol class="list-decimal space-y-2 pl-5">
+      <li>
+        <strong>篩選或搜尋貼圖：</strong>透過分類標籤（如：農曆春節、聖誕節、中秋節、端午節、萬聖節、生日、日常祝福）或輸入關鍵字，快速找到合適的企鵝貼圖。
+      </li>
+      <li>
+        <strong>一鍵複製圖片：</strong>點擊卡片上的「<strong>一鍵複製</strong>」，系統會將 SVG 轉為 PNG 寫入剪貼簿，可直接貼到 LINE、Threads、Dcard、Facebook 或 Instagram等社群媒體。若想搭配文案，可另按「<strong>短句</strong>」複製祝福語。
+      </li>
+      <li>
+        <strong>改用 PNG 下載備援：</strong>若遇到部分 App 內建瀏覽器限制剪貼簿寫入圖片，可點選「<strong>PNG</strong>」下載後再手動傳送，或改用外部瀏覽器開啟。
+      </li>
+    </ol>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class="text-base font-semibold text-slate-900">進階功能：釘選常用、自訂貼圖</h2>
+    <ul class="list-disc space-y-1.5 pl-5">
+      <li><strong>加入常用（釘選）：</strong>點擊愛心圖示即可置頂常用貼圖，切換至「我的常用」也能集中取用。</li>
+      <li><strong>新增／編輯／刪除自訂貼圖：</strong>可自行填寫名稱、分類、語氣標籤、短句與自訂 SVG，隨時修改或移除。</li>
+      <li><strong>免登入本地保存：</strong>所有釘選與自訂貼圖皆保存在瀏覽器本機（<code>localStorage</code>），不會上傳至伺服器。</li>
+    </ul>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class="text-base font-semibold text-slate-900">常見問題（FAQ）</h2>
+    <div class="space-y-2.5">
+      <div>
+        <h3 class="font-semibold text-slate-800">Q1：為什麼部分 App 內建瀏覽器按「一鍵複製」會失敗？</h3>
+        <p class="mt-0.5 text-slate-600">LINE、Instagram 或 Facebook 內建瀏覽器有時會封鎖剪貼簿寫入圖片；系統會自動改複製短句或提示改用外部瀏覽器與「PNG」下載。</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-slate-800">Q2：純向量 SVG 轉 PNG 後，字體或細節會不會有差異？</h3>
+        <p class="mt-0.5 text-slate-600">SVG 內的文字會依裝置可用字型呈現，跨平台貼上前可先快速預覽；若需要固定視覺效果，建議直接下載 PNG 確認。</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-slate-800">Q3：換網域或清除瀏覽器資料後，自訂貼圖還在嗎？</h3>
+        <p class="mt-0.5 text-slate-600"><code>localStorage</code> 依網域與裝置隔離，不會自動跨網域遷移；若使用無痕模式或清除站點快取，釘選與自訂紀錄便會一併重置。</p>
+      </div>
+    </div>
+  </section>
+</div>`,
+    link: "/tools#sticker-copy",
+  },
+  {
     slug: "how-to-use-the-tools",
     date: "2026-12-27",
     category: "工具使用教學",
@@ -65,11 +119,12 @@ export const BLOG_POSTS: BlogPost[] = [
       </div>
       <div>
         <h3 class="font-semibold text-slate-800">Q3：哪裡可以看到新上線的模板或工具更新？</h3>
-        <p class="mt-0.5 text-slate-600">所有新增工具與模板調整，都會同步整理於本站的<strong>更新日誌</strong>與<strong>部落格</strong>中，歡迎隨時回來查看最新內容。</p>
+        <p class="mt-0.5 text-slate-600">所有新增工具與模板調整，都會同步整理於本站的<a href="/blog"><strong>部落格</strong></a>中，歡迎隨時回來查看最新內容。</p>
       </div>
     </div>
   </section>
 </div>`,
     link: "/tools#word-copy",
-  },
+  }
+  
 ];

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">聯絡我們</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-300">聯絡我們</h1>
       <p className="mt-2 text-sm text-slate-600">
         有新的職場情境想許願、發現錯字，或有廣告與版權相關問題，歡迎透過以下方式聯繫。
       </p>
@@ -26,7 +26,7 @@ export default function ContactPage() {
               jxu7346@gmail.com
             </a>
           </p>
-          <p className="mt-1 text-xs text-slate-500">建議於主旨標明「回覆小抄」以利加速處理。</p>
+          <p className="mt-1 text-xs text-slate-500">建議確切標明主旨以利加速處理。</p>
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5">

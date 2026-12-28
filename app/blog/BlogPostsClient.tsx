@@ -120,7 +120,7 @@ export default function BlogPostsClient({ posts }: BlogPostsClientProps) {
                   href={post.link}
                   className="group inline-flex items-center gap-1 text-xs text-slate-400 transition-colors hover:text-emerald-700"
                 >
-                  <span>查看更多文字模板</span>
+                  <span>點我查看更多相關內容</span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-emerald-700" />
                 </Link>
               </div>

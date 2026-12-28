@@ -97,7 +97,7 @@ export default function HomeClient({
             免登入・100% 本地儲存・一鍵複製
         </div>
 
-        <h1 className="mt-1.5 font-bold text-[36px] leading-relaxed">
+        <h1 className="mt-1.5 font-bold text-[36px] leading-relaxed text-slate-900">
           專為懶人打造的免費實用工具與資源庫｜簡單複製，立即使用
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">簡單操作即可使用</p>

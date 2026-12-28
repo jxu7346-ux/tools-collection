@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
   return (
     <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">免責聲明</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-300">免責聲明</h1>
       <p className="mt-2 text-xs text-slate-500">最後更新：2026 年 12 月</p>
 
       <div className="mt-6 space-y-6 text-sm leading-relaxed text-slate-700">
@@ -38,6 +38,13 @@ export default function DisclaimerPage() {
           <h2 className="text-base font-semibold text-slate-900">4. 外部平台、連結與廣告</h2>
           <p className="mt-2">
             本站可能顯示第三方廣告（如 Google AdSense）或連向外部網站，其內容、隱私政策與安全性均由各該第三方負責，本站不作明示或默示擔保。使用者將本站文字或貼圖複製並張貼至 LINE、Facebook、Instagram 等外部社群媒體時，亦應自行遵守各該平台之服務條款與社群守則。
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 className="text-base font-semibold text-slate-900">5. 圖片使用限制（禁止商用與違法用途）</h2>
+          <p className="mt-2">
+            本站提供之內建貼圖及所有圖片素材，僅限個人非商業性之日常交流與社群分享使用，嚴禁未經站方書面授權之任何商業用途（包括但不限於販售、轉售、印製商品、廣告宣傳或作為營利專案素材），亦不得用於任何違反法令、公序良俗或侵害他人權益之場所與用途。如因違規使用衍生任何法律責任或損害賠償，概由使用者自行承擔。
           </p>
         </section>
       </div>

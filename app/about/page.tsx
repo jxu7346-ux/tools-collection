@@ -26,7 +26,7 @@ export default function AboutPage() {
           <Sparkles className="h-3.5 w-3.5 shrink-0" />
           叮鈴百寶箱｜懶人工具中心
         </div>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-300">
           關於本站
         </h1>
         <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
