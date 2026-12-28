@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Noto_Sans_TC } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
   title: {
@@ -22,6 +23,7 @@ const notoSans = Noto_Sans_TC({
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
   return (
     <html lang="zh-Hant">
       <body className={`${notoSans.variable} min-h-screen bg-white text-slate-900 antialiased`}>
