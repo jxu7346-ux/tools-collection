@@ -5,12 +5,22 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dinglingtoolbox.com"),
   title: {
     default: "叮鈴百寶箱",
     template: "%s | 叮鈴百寶箱",
   },
   description:
     "涵蓋台灣職場婉拒、催進度、跨部門溝通與群組回覆，支援自訂私人語錄與 JSON 備份。",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    url: "https://dinglingtoolbox.com",
+    siteName: "叮鈴百寶箱",
+    locale: "zh_TW",
+    type: "website",
+  },
 };
 
 const notoSans = Noto_Sans_TC({
