@@ -238,5 +238,305 @@
     "variables": ["對象"],
     "template": "You've got this, {對象}! Trust your preparation, stay calm, and give it your best shot.",
     "translation": "你可以的，{對象}！相信自己的準備，穩住心態，盡力發揮就夠了。"
+  },
+  {
+    "id": "en-bday-5",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "暖心陪伴",
+    "title": "遠距好友生日祝福",
+    "variables": ["對象"],
+    "template": "Happy Birthday, {對象}! Even across the distance, I am cheering for you and hoping we catch up soon.",
+    "translation": "生日快樂，{對象}！就算隔著距離，我也一直替你開心，希望很快能再見面敘敘舊。"
+  },
+  {
+    "id": "en-bday-6",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "輕鬆祝福",
+    "title": "晚到的生日祝福",
+    "variables": ["對象"],
+    "template": "Belated Happy Birthday, {對象}! Better late than never—hope your celebration was full of good food and smiles.",
+    "translation": "補祝 {對象} 生日快樂！晚到總比不到好，希望你的慶生充滿美食與笑容。"
+  },
+  {
+    "id": "en-bday-7",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "活力祝福",
+    "title": "新歲目標祝福",
+    "variables": ["對象"],
+    "template": "Happy Birthday, {對象}! May this new year bring you closer to every goal on your list.",
+    "translation": "生日快樂，{對象}！願新的一歲讓你一步步靠近清單上的每個目標。"
+  },
+  {
+    "id": "en-bday-8",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "溫柔祝福",
+    "title": "家人生日問候",
+    "variables": ["對象"],
+    "template": "Happy Birthday, {對象}! Thank you for being a steady anchor in our family every single day.",
+    "translation": "生日快樂，{對象}！謝謝你每一天都是家裡最穩定的依靠。"
+  },
+  {
+    "id": "en-holiday-6",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "溫馨團圓",
+    "title": "中秋節團圓祝福",
+    "variables": ["對象"],
+    "template": "Happy Mid-Autumn Festival, {對象}! Wishing you a bright moon, sweet mooncakes, and peaceful moments with loved ones.",
+    "translation": "中秋節快樂，{對象}！祝你有圓亮的明月、香甜的月餅，以及與重要之人相聚的平靜時光。"
+  },
+  {
+    "id": "en-holiday-7",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "平安順遂",
+    "title": "端午節安康祝福",
+    "variables": ["對象"],
+    "template": "Happy Dragon Boat Festival, {對象}! Wishing you good health, high spirits, and smooth sailing ahead.",
+    "translation": "端午節快樂，{對象}！祝你身體健康、精神飽滿，接下來的日子一帆風順。"
+  },
+  {
+    "id": "en-holiday-8",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "俏皮歡樂",
+    "title": "萬聖節搞怪問候",
+    "variables": ["對象"],
+    "template": "Happy Halloween, {對象}! Wishing you more treats than tricks and a night full of fun.",
+    "translation": "萬聖節快樂，{對象}！祝你拿到的糖果比惡作劇多，度過歡樂的一晚。"
+  },
+  {
+    "id": "en-holiday-9",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "感恩敬愛",
+    "title": "母親節祝福賀詞",
+    "variables": ["對象"],
+    "template": "Happy Mother's Day, {對象}! Thank you for all the quiet sacrifices and endless love you give.",
+    "translation": "母親節快樂，{對象}！謝謝你默默的付出與給不完的愛。"
+  },
+  {
+    "id": "en-holiday-10",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "敬重暖心",
+    "title": "父親節祝福賀詞",
+    "variables": ["對象"],
+    "template": "Happy Father's Day, {對象}! Wishing you relaxation, good health, and plenty of days to unwind.",
+    "translation": "父親節快樂，{對象}！祝你好好放鬆、身體健康，擁有許多能卸下壓力的日子。"
+  },
+  {
+    "id": "en-holiday-11",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "甜蜜祝福",
+    "title": "情人節暖心問候",
+    "variables": ["對象"],
+    "template": "Happy Valentine's Day, {對象}! So glad I get to share life's little moments with you.",
+    "translation": "情人節快樂，{對象}！很開心能和你一起分享生活中的每個小片刻。"
+  },
+  {
+    "id": "en-career-6",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "專業肯定",
+    "title": "順利錄取新職祝賀",
+    "variables": ["對象"],
+    "template": "Congratulations on landing the offer, {對象}! They are lucky to have your skills and drive.",
+    "translation": "恭喜 {對象} 順利拿下錄取通知！能擁有你的能力與衝勁是他們的福氣。"
+  },
+  {
+    "id": "en-career-7",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "鼓勵打氣",
+    "title": "重要簡報前加油",
+    "variables": ["對象"],
+    "template": "Wishing you a smooth presentation, {對象}! You know this material inside and out.",
+    "translation": "祝 {對象} 簡報順利！這份內容你早就熟到不行了。"
+  },
+  {
+    "id": "en-career-8",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "合作感謝",
+    "title": "團隊合作致謝",
+    "variables": ["對象"],
+    "template": "Great working with you on this, {對象}! Your responsiveness made everything move faster.",
+    "translation": "這次跟 {對象} 合作真的很棒！你的即時回應讓整體進度快了不少。"
+  },
+  {
+    "id": "en-career-9",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "前程祝福",
+    "title": "同事離職祝福",
+    "variables": ["對象"],
+    "template": "Wishing you all the best in your next chapter, {對象}! Stay in touch and keep thriving.",
+    "translation": "祝 {對象} 在下一個階段一切順利！保持聯繫，繼續發光發熱。"
+  },
+  {
+    "id": "en-career-10",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "祝賀肯定",
+    "title": "獲得獎項／肯定祝賀",
+    "variables": ["對象"],
+    "template": "Huge congratulations on the recognition, {對象}! It is great to see your dedication celebrated.",
+    "translation": "大大恭喜 {對象} 獲得肯定！看到你的投入被看見真的太棒了。"
+  },
+  {
+    "id": "en-wedding-5",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "溫馨祝福",
+    "title": "婚禮邀請／喜帖短句",
+    "variables": ["對象"],
+    "template": "We cannot wait to celebrate your special day, {對象}! Wishing you joy from the very start.",
+    "translation": "好期待一起見證 {對象} 的重要日子！從一開始就祝你們滿滿幸福。"
+  },
+  {
+    "id": "en-wedding-6",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "祝福陪伴",
+    "title": "銀婚／長跑週年祝福",
+    "variables": ["對象"],
+    "template": "Happy anniversary, {對象}! Your lasting bond is an inspiration to everyone around you.",
+    "translation": "週年快樂，{對象}！你們長久的感情是身邊許多人的榜樣。"
+  },
+  {
+    "id": "en-wedding-7",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "輕鬆歡喜",
+    "title": "求婚成功祝賀",
+    "variables": ["對象"],
+    "template": "Congratulations on the big question, {對象}! Wishing you two endless fun planning what comes next.",
+    "translation": "恭喜 {對象} 迎來人生大事！祝你們在籌備下一步時天天都好玩又開心。"
+  },
+  {
+    "id": "en-milestone-4",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "驕傲肯定",
+    "title": "通過考試／證照祝賀",
+    "variables": ["對象"],
+    "template": "Way to go passing the exam, {對象}! All those late nights and practice sessions paid off.",
+    "translation": "恭喜 {對象} 順利通過考試！那些熬夜與反覆練習都值得了。"
+  },
+  {
+    "id": "en-milestone-5",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "鼓勵啟程",
+    "title": "出國留學／旅居祝福",
+    "variables": ["對象"],
+    "template": "Safe travels and exciting days ahead, {對象}! Enjoy every new view and story along the way.",
+    "translation": "祝 {對象} 旅途平安、迎來精彩的日子！好好享受沿途的風景與故事。"
+  },
+  {
+    "id": "en-milestone-6",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "暖心祝賀",
+    "title": "考取駕照／首購車祝賀",
+    "variables": ["對象"],
+    "template": "Congratulations on the new wheels, {對象}! Drive safe and enjoy the freedom of the open road.",
+    "translation": "恭喜 {對象} 擁有新座駕！行車平安，盡情享受自由出發的暢快。"
+  },
+  {
+    "id": "en-milestone-7",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "支持肯定",
+    "title": "完成目標／完賽祝賀",
+    "variables": ["對象"],
+    "template": "You did it, {對象}! Crossing the finish line takes grit, and you showed plenty of it.",
+    "translation": "你做到了，{對象}！衝過終點線需要毅力，而你展現了滿滿的實力。"
+  },
+  {
+    "id": "en-care-4",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "溫柔陪伴",
+    "title": "低潮時刻陪伴打氣",
+    "variables": ["對象"],
+    "template": "I am right here in your corner, {對象}! Take things one small step at a time today.",
+    "translation": "我一直站在 {對象} 這邊！今天就一步一步慢慢來就好。"
+  },
+  {
+    "id": "en-care-5",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "誠摯謝意",
+    "title": "傾聽與陪伴致謝",
+    "variables": ["對象"],
+    "template": "Thank you for listening without judgment, {對象}! Talking with you always helps me reset.",
+    "translation": "謝謝 {對象} 不帶批判地傾聽！每次跟你聊聊都能讓我重新整理心情。"
+  },
+  {
+    "id": "en-care-6",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "暖心提醒",
+    "title": "忙碌時期關懷問候",
+    "variables": ["對象"],
+    "template": "Just checking in on you, {對象}! Remember to drink water, step away from screens, and breathe.",
+    "translation": "只是想關心一下 {對象}！記得喝口水、離開螢幕休息一下，深呼吸。"
+  },
+  {
+    "id": "en-care-7",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "敬意感謝",
+    "title": "一路照顧致謝",
+    "variables": ["對象"],
+    "template": "I appreciate you more than words can say, {對象}! Thank you for always looking out for me.",
+    "translation": "對 {對象} 的感謝真的千言萬語說不完！謝謝你一直以來的照顧。"
+  },
+  {
+    "id": "en-care-8",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "鼓勵打氣",
+    "title": "面試前信心加油",
+    "variables": ["對象"],
+    "template": "Good luck with your interview, {對象}! Let your genuine warmth and experience shine through.",
+    "translation": "祝 {對象} 面試順利！把你真誠的特質與經驗自然展現出來就對了。"
+  },
+  {
+    "id": "en-care-9",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "溫柔慰問",
+    "title": "遇到挫折暖心安慰",
+    "variables": ["對象"],
+    "template": "I am sorry things didn't go as planned, {對象}. Give yourself grace—this does not define you.",
+    "translation": "很遺憾事情沒照計畫走，{對象}。對自己溫柔一點，這件事不能定義全部的你。"
+  },
+  {
+    "id": "en-care-10",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "日常問候",
+    "title": "隨手傳遞好心情",
+    "variables": ["對象"],
+    "template": "Hope today treats you gently, {對象}! Sending a little extra warmth your way.",
+    "translation": "希望今天能溫柔地對待 {對象}！把一點額外的暖意送給你。"
+  },
+  {
+    "id": "en-bday-9",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "俏皮祝福",
+    "title": "吃貨朋友生日祝福",
+    "variables": ["對象"],
+    "template": "Happy Birthday, {對象}! May your year be full of great coffee, dessert with zero guilt, and good company.",
+    "translation": "生日快樂，{對象}！願新的一年有好喝的咖啡、毫無負擔的甜點，還有好夥伴相伴。"
   }
 ]

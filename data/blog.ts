@@ -9,6 +9,25 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "youve-got-this-daily-english-quote",
+    date: "2026-12-29",
+    category: "每日一句英文",
+    title: "You've got this！你可以的！實用英文打氣金句與用法解析",
+    excerpt: `<div id="dailyEnglish-1" class="space-y-4 text-sm leading-relaxed text-slate-600">
+  <h2><i>You've got this！</i> 英文打氣句型解析</h2>
+  <p>
+    <strong>You've got this！</strong> 的中文意思是「<strong>你可以的！</strong>」或「<strong>沒問題的！</strong>」，是日常口語中非常自然、親切的英文鼓勵句型，適合在考試、簡報、面試、比賽或挑戰新任務前為自己或他人加油打氣。
+  </p>
+  <p>
+    在忙碌的工作與學習節奏中，別忘了適時替自己充電，也把這句充滿正能量的英文祝福傳給身邊需要信心的家人與朋友。
+  </p>
+  <p>
+    想看更多英文鼓勵與節慶祝福語句型？點選以下連結以探索更多實用模板。
+  </p>
+</div>`,
+    link: "/tools/en-wishes",
+  },
+  {
     slug: "how-to-use-festival-svg-stickers",
     date: "2026-12-28",
     category: "工具使用教學",
