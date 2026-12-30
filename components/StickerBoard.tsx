@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   Check,
   Copy,
   Heart,
@@ -219,7 +221,7 @@ async function copyStickerImage(sticker: FestivalSticker): Promise<void> {
 export default function FestivalStickerGallery({
   badgeText = "免登入・100% 本地儲存・一鍵複製",
   title = "節慶貼圖庫與一鍵複製",
-  description = "依節日或情境挑選企鵝與節慶貼圖，點一下複製圖片即可貼到 LINE、Threads、Dcard、IG 或 FB。",
+  description = "不用再佔手機空間存圖！這裡整理了新年、聖誕節、生日祝福與日常等情境貼圖與可愛企鵝插圖。只要依節日或聊天情境挑選，點一下即可一鍵複製圖片，直接貼到 LINE、IG 或 FB 留言區，免登入、免下載，隨時隨地用圖回訊超方便。",
   stickers = BUILTIN_FESTIVAL_STICKERS,
   disclaimerText = "本站提供之貼圖與祝福短句僅供日常社群分享參考；部分 App 內建瀏覽器可能限制剪貼簿寫入圖片，若複製失敗請改用外部瀏覽器開啟或下載 PNG。所有釘選與自訂貼圖僅儲存於您的瀏覽器本機（localStorage）。",
 }: FestivalStickerGalleryProps) {
@@ -553,7 +555,15 @@ export default function FestivalStickerGallery({
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
             {title}
           </h1>
-          <p className="mt-1 text-sm text-slate-600">{description}</p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600">{description}</p>
+          <p className="mt-1 text-sm text-slate-600">想了解更多有關於此工具的使用方法，請參考 
+            <Link
+                  href="/blog#festivalStickerIntroduction"
+                  className="group inline-flex items-center gap-1 text-sm text-slate-400 transition-colors hover:text-emerald-700"
+                >
+                  <span>SVG 貼圖庫使用教學</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-emerald-700" />
+            </Link></p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
@@ -880,14 +890,45 @@ export default function FestivalStickerGallery({
 
 
         <aside className="space-y-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <h2 className="text-sm font-semibold text-slate-900">使用小叮嚀</h2>
-            <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600">
-              <li>・點「複製圖片」後，可直接貼到 LINE、Threads、FB 或 IG。</li>
-              <li>・點愛心可釘選常用貼圖，篩選時會排在最前面。</li>
-              <li>・自訂貼圖與釘選皆存在本機瀏覽器，不需登入。</li>
-            </ul>
-          </div>
+       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <h2 className="text-sm font-semibold text-slate-900">
+            常見問題與使用小叮嚀
+          </h2>
+          <dl className="mt-3 space-y-3 text-xs leading-relaxed text-slate-600">
+            <div>
+              <dt className="font-semibold text-slate-800">
+                Q：如何使用一鍵複製貼圖，貼到 LINE 或社群平台？
+              </dt>
+              <dd className="mt-0.5">
+                挑選喜歡的企鵝或節慶貼圖後，點「複製圖片」，切換到 LINE、FB 或 IG 長按「貼上」即可發送。若遇 App 內建瀏覽器無法直接複製，建議改用外部瀏覽器開啟或使用下載 PNG 功能替代。
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-slate-800">
+                Q：常用的節慶或企鵝貼圖很多，怎麼快速找到？
+              </dt>
+              <dd className="mt-0.5">
+                點貼圖上的「愛心」即可釘選為常用貼圖，之後依節日或情境篩選時，釘選的貼圖會自動排在最前面。
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-slate-800">
+                Q：需要註冊登入嗎？自訂貼圖與釘選會存在哪裡？
+              </dt>
+              <dd className="mt-0.5">
+                不需登入！所有自訂貼圖與釘選紀錄皆僅存於您的本機瀏覽器（localStorage），伺服器不會收集或儲存。貼心提醒：清除快取、使用無痕模式或更換裝置皆可能導致資料遺失，重要內容請自行備份。
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-slate-800">
+                Q：這些節慶與企鵝貼圖可以免費使用或商用嗎？
+              </dt>
+              <dd className="mt-0.5">
+                所有內建貼圖僅限「個人非商業」之日常交流與社群分享免費使用，未經書面授權嚴禁用於販售、印製商品或廣告宣傳等商業用途。
+              </dd>
+            </div>
+          </dl>
+        </div>
           <p className="text-[11px] leading-relaxed text-slate-400">{disclaimerText}</p>
            {/*   <div className="hidden lg:block">
           <div className="sticky top-20">

@@ -9,9 +9,28 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "akemashite-omedetou-gozaimasu-daily-japanese-quote",
+    date: "2026-12-30",
+    category: "每週一句日文",
+    title: "明けましておめでとうございます！新年快樂日文怎麼說？正確用法與回覆解析",
+    excerpt: `<div id="dailyJapanese-1" class="space-y-4 text-sm leading-relaxed text-slate-600">
+  <h2><i>明けましておめでとうございます！</i> 日文新年賀詞解析</h2>
+  <p>
+    <strong>明けましておめでとうございます（あけましておめでとうございます）</strong> 的中文意思是「<strong>新年快樂！</strong>」或「<strong>恭賀新禧！</strong>」，是日本在元旦（1月1日）過後最標準、正式的日文新年祝福語。無論是傳給日本同事、客戶，或是在新年賀卡（年賀状）上使用都非常得體。
+  </p>
+  <p>
+    使用這句日文祝福時有個小細節：它<strong>只能在跨年後（新的一年正式開始後）</strong>使用；如果是跨年前道別，則要改說「<strong>良いお年を（よいおとしを）</strong>」（祝您有個好年）。如果是對熟識的朋友或家人，也可以簡短說成較輕鬆的口語「<strong>あけおめ！</strong>」。
+  </p>
+  <p>
+    想看更多實用日文新年祝福語、商用敬語與賀卡範本？點選以下連結以探索更多日文祝福模板。
+  </p>
+</div>`,
+    link: "/tools/ja-wishes",
+  },
+  {
     slug: "youve-got-this-daily-english-quote",
     date: "2026-12-29",
-    category: "每日一句英文",
+    category: "每週一句英文",
     title: "You've got this！你可以的！實用英文打氣金句與用法解析",
     excerpt: `<div id="dailyEnglish-1" class="space-y-4 text-sm leading-relaxed text-slate-600">
   <h2><i>You've got this！</i> 英文打氣句型解析</h2>

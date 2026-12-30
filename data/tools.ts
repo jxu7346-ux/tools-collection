@@ -59,4 +59,18 @@ export const STICKERS: ToolItem[] = [
   }
 ];
 
+
+export const SVG_EDITOR: ToolItem[] = [
+  {
+  slug: "svg-sticker-drawer",
+  href: "/svg-drawer",
+  title: "免費線上SVG貼圖繪製與匯出工具",
+  category: "編輯工具",
+  description:
+    "免登入、100% 瀏覽器本地運算的線上 SVG 向量繪圖板！支援畫筆、直線、矩形、圓形與自訂文字背景框，繪製後可自由移動與二次編輯，一鍵複製 SVG 程式碼、下載透明背景 SVG 或轉存 1024px 高清 PNG。",
+  status: "active",
+  tags: ["免登入", "本地運算", "SVG繪製", "PNG轉檔", "一鍵複製"],
+},
+];
+
 export const ALL_TOOLS: ToolItem[] = [...TOOLS, ...STICKERS];
