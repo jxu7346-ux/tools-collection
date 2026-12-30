@@ -347,7 +347,25 @@ export default function SvgDrawerTool({
   const gridCellSize = canvasSize / 16;
   const slateRadius = Math.round(canvasSize * 0.09375);
 
-  const getSvgCoords = (e: React.PointerEvent<SVGSVGElement>) => {
+  const safeCapturePointer = (pointerId: number) => {
+    try {
+      svgRef.current?.setPointerCapture(pointerId);
+    } catch {
+      // 部分行動瀏覽器在子元素觸發事件時不允許對父層捕獲指標，忽略即可
+    }
+  };
+
+  const safeReleasePointer = (pointerId: number) => {
+    try {
+      if (svgRef.current?.hasPointerCapture(pointerId)) {
+        svgRef.current.releasePointerCapture(pointerId);
+      }
+    } catch {
+      // 忽略釋放失敗
+    }
+  };
+
+  const getSvgCoords = (e: React.PointerEvent<Element>) => {
     const svg = svgRef.current;
     if (!svg) return { x: 0, y: 0 };
     const rect = svg.getBoundingClientRect();
@@ -422,8 +440,8 @@ export default function SvgDrawerTool({
   ) => {
     if (tool === "eraser") return;
     e.stopPropagation();
-    svgRef.current?.setPointerCapture(e.pointerId);
-    const coords = getSvgCoords(e as unknown as React.PointerEvent<SVGSVGElement>);
+    const coords = getSvgCoords(e);
+    safeCapturePointer(e.pointerId);
 
     setSelectedShapeId(shape.id);
     setStrokeColor(shape.stroke);
@@ -447,8 +465,8 @@ export default function SvgDrawerTool({
 
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     if (tool === "eraser") return;
-    e.currentTarget.setPointerCapture(e.pointerId);
     const { x, y } = getSvgCoords(e);
+    safeCapturePointer(e.pointerId);
 
     if (selectedShapeId) {
       setSelectedShapeId(null);
@@ -573,7 +591,9 @@ export default function SvgDrawerTool({
     }
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
+    safeReleasePointer(e.pointerId);
+
     if (draggingShapeRef.current) {
       const { hasMoved, initialShapes } = draggingShapeRef.current;
       draggingShapeRef.current = null;
@@ -691,35 +711,63 @@ export default function SvgDrawerTool({
       : {};
 
     switch (shape.type) {
-      case "pen":
+      case "pen": {
+        const d = pointsToPathD(shape.points);
+        const hitStrokeWidth = Math.max(shape.strokeWidth + 16, 28);
         return (
-          <path
-            key={shape.id}
-            d={pointsToPathD(shape.points)}
-            fill="none"
-            stroke={shape.stroke}
-            strokeWidth={shape.strokeWidth}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={selectedStyle}
-            {...interactionProps}
-          />
+          <g key={shape.id} {...interactionProps}>
+            {interactive && (
+              <path
+                d={d}
+                fill="none"
+                stroke="transparent"
+                strokeWidth={hitStrokeWidth}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                pointerEvents="stroke"
+              />
+            )}
+            <path
+              d={d}
+              fill="none"
+              stroke={shape.stroke}
+              strokeWidth={shape.strokeWidth}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={selectedStyle}
+            />
+          </g>
         );
-      case "line":
+      }
+      case "line": {
+        const hitStrokeWidth = Math.max(shape.strokeWidth + 16, 28);
         return (
-          <line
-            key={shape.id}
-            x1={shape.x1}
-            y1={shape.y1}
-            x2={shape.x2}
-            y2={shape.y2}
-            stroke={shape.stroke}
-            strokeWidth={shape.strokeWidth}
-            strokeLinecap="round"
-            style={selectedStyle}
-            {...interactionProps}
-          />
+          <g key={shape.id} {...interactionProps}>
+            {interactive && (
+              <line
+                x1={shape.x1}
+                y1={shape.y1}
+                x2={shape.x2}
+                y2={shape.y2}
+                stroke="transparent"
+                strokeWidth={hitStrokeWidth}
+                strokeLinecap="round"
+                pointerEvents="stroke"
+              />
+            )}
+            <line
+              x1={shape.x1}
+              y1={shape.y1}
+              x2={shape.x2}
+              y2={shape.y2}
+              stroke={shape.stroke}
+              strokeWidth={shape.strokeWidth}
+              strokeLinecap="round"
+              style={selectedStyle}
+            />
+          </g>
         );
+      }
       case "rect":
         return (
           <rect
@@ -732,6 +780,7 @@ export default function SvgDrawerTool({
             fill={shape.fill}
             stroke={shape.stroke}
             strokeWidth={shape.strokeWidth}
+            pointerEvents="all"
             style={selectedStyle}
             {...interactionProps}
           />
@@ -746,6 +795,7 @@ export default function SvgDrawerTool({
             fill={shape.fill}
             stroke={shape.stroke}
             strokeWidth={shape.strokeWidth}
+            pointerEvents="all"
             style={selectedStyle}
             {...interactionProps}
           />
@@ -755,16 +805,15 @@ export default function SvgDrawerTool({
         const hasBg = Boolean(shape.fill && shape.fill !== "transparent");
         return (
           <g key={shape.id} {...interactionProps}>
-            {hasBg && (
-              <rect
-                x={box.x}
-                y={box.y}
-                width={box.width}
-                height={box.height}
-                rx={box.radius}
-                fill={shape.fill}
-              />
-            )}
+            <rect
+              x={box.x}
+              y={box.y}
+              width={box.width}
+              height={box.height}
+              rx={box.radius}
+              fill={hasBg ? shape.fill : "transparent"}
+              pointerEvents="all"
+            />
             <text
               x={shape.x}
               y={shape.y}
@@ -1046,6 +1095,7 @@ export default function SvgDrawerTool({
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
                 onPointerLeave={handlePointerUp}
                 className={`h-full w-full touch-none select-none ${
                   tool === "eraser"
@@ -1212,11 +1262,11 @@ export default function SvgDrawerTool({
             </div>
           </div>
 
-          {/* <AdSlot
+          <AdSlot
             slotId="drawer-sidebar-300x250"
             label="Google AdSense 側邊廣告"
             className="min-h-[250px] w-full"
-          /> */}
+          />
         </aside>
       </div>
     </div>
