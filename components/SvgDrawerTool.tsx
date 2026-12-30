@@ -1005,7 +1005,7 @@ export default function SvgDrawerTool({
             <Sparkles className="h-3.5 w-3.5 shrink-0" />
             {badgeText}
           </div>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-300">
             {title}
           </h1>
           <p className="mt-1 text-sm text-slate-600">{description}</p>
@@ -1186,7 +1186,7 @@ export default function SvgDrawerTool({
               <span>
                 畫布尺寸：{canvasSize} × {canvasSize} px
               </span>
-              <span>*雙點擊物件即可拖曳及編輯</span>
+              <span>*雙點擊物件即可拖曳及編輯，點選空白處即可繼續繪製．</span>
             </div>
 
             <div className="relative mx-auto aspect-square w-full max-w-[560px] overflow-hidden rounded-2xl border border-slate-200 bg-[repeating-conic-gradient(#f1f5f9_0%_25%,#ffffff_0%_50%)] bg-[length:24px_24px]">
