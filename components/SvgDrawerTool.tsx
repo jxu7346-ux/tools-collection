@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   Check,
   Circle,
@@ -10,6 +11,7 @@ import {
   Eraser,
   Grid,
   Minus,
+  MousePointer2,
   Pencil,
   Redo2,
   Sparkles,
@@ -320,10 +322,13 @@ export default function SvgDrawerTool({
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const isDrawingRef = useRef(false);
+  const activePointerIdRef = useRef<number | null>(null);
+  const shapesRef = useRef<DrawShape[]>(shapes);
+  const draftShapeRef = useRef<DrawShape | null>(null);
+  const shapeSeqRef = useRef(0);
   const statusTimerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
   const pendingOffsetRef = useRef<{ id: string; dx: number; dy: number } | null>(null);
-  const lastTapRef = useRef<{ id: string; time: number } | null>(null);
   const draggingShapeRef = useRef<{
     id: string;
     startX: number;
@@ -332,6 +337,19 @@ export default function SvgDrawerTool({
     initialShapes: DrawShape[];
     hasMoved: boolean;
   } | null>(null);
+
+  useEffect(() => {
+    shapesRef.current = shapes;
+  }, [shapes]);
+
+  useEffect(() => {
+    draftShapeRef.current = draftShape;
+  }, [draftShape]);
+
+  const createShapeId = () => {
+    shapeSeqRef.current += 1;
+    return `shape-${Date.now()}-${shapeSeqRef.current}-${Math.random().toString(36).slice(2, 6)}`;
+  };
 
   const selectedShape = useMemo(
     () => shapes.find((s) => s.id === selectedShapeId) ?? null,
@@ -361,16 +379,19 @@ export default function SvgDrawerTool({
         setSelectedShapeId(null);
       } else if (e.key === "Delete" || e.key === "Backspace") {
         e.preventDefault();
-        setHistory((prev) => [...prev.slice(-30), shapes]);
+        const base = shapesRef.current;
+        const next = base.filter((s) => s.id !== selectedShapeId);
+        setHistory((prev) => [...prev.slice(-30), base]);
         setRedoStack([]);
-        setShapes((prev) => prev.filter((s) => s.id !== selectedShapeId));
+        shapesRef.current = next;
+        setShapes(next);
         setSelectedShapeId(null);
         flashStatus("已刪除選取元素");
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedShapeId, shapes, flashStatus]);
+  }, [selectedShapeId, flashStatus]);
 
   const svgCode = useMemo(
     () => buildFullSvg(shapes, bgMode, canvasSize),
@@ -398,6 +419,18 @@ export default function SvgDrawerTool({
     }
   };
 
+  const resetDrawingState = (pointerId?: number) => {
+    if (pointerId !== undefined) {
+      safeReleasePointer(pointerId);
+    } else if (activePointerIdRef.current !== null) {
+      safeReleasePointer(activePointerIdRef.current);
+    }
+    activePointerIdRef.current = null;
+    isDrawingRef.current = false;
+    draftShapeRef.current = null;
+    setDraftShape(null);
+  };
+
   const getSvgCoords = (e: React.PointerEvent<Element>) => {
     const svg = svgRef.current;
     if (!svg) return { x: 0, y: 0 };
@@ -412,8 +445,10 @@ export default function SvgDrawerTool({
   };
 
   const commitShapes = (next: DrawShape[]) => {
-    setHistory((prev) => [...prev.slice(-30), shapes]);
+    const base = shapesRef.current;
+    setHistory((prev) => [...prev.slice(-30), base]);
     setRedoStack([]);
+    shapesRef.current = next;
     setShapes(next);
   };
 
@@ -428,91 +463,80 @@ export default function SvgDrawerTool({
     }
   };
 
-  const enterEditForShape = (shape: DrawShape) => {
-    isDrawingRef.current = false;
-    setDraftShape(null);
-    setTool("select");
-    setSelectedShapeId(shape.id);
-    syncShapeStyleToToolbar(shape);
-  };
-
   const handleTextInputChange = (val: string) => {
     setTextInput(val);
     if (selectedShapeId) {
-      setShapes((prev) =>
-        prev.map((s) =>
+      setShapes((prev) => {
+        const next = prev.map((s) =>
           s.id === selectedShapeId && s.type === "text" ? { ...s, text: val } : s
-        )
-      );
+        );
+        shapesRef.current = next;
+        return next;
+      });
     }
   };
 
   const handleStrokeColorChange = (color: string) => {
     setStrokeColor(color);
     if (selectedShapeId) {
-      setShapes((prev) =>
-        prev.map((s) =>
+      setShapes((prev) => {
+        const next = prev.map((s) =>
           s.id === selectedShapeId ? { ...s, stroke: color } : s
-        )
-      );
+        );
+        shapesRef.current = next;
+        return next;
+      });
     }
   };
 
   const handleFillColorChange = (color: string) => {
     setFillColor(color);
     if (selectedShapeId) {
-      setShapes((prev) =>
-        prev.map((s) =>
-          s.id === selectedShapeId &&
-          (s.type === "rect" || s.type === "circle" || s.type === "text")
-            ? { ...s, fill: color }
-            : s
-        )
-      );
+      const target = shapesRef.current.find((s) => s.id === selectedShapeId);
+      if (target && (target.type === "rect" || target.type === "circle" || target.type === "text")) {
+        commitShapes(
+          shapesRef.current.map((s) =>
+            s.id === selectedShapeId ? { ...s, fill: color } : s
+          )
+        );
+      } else if (target && color !== "transparent") {
+        flashStatus("已設定填滿色，適用於矩形、圓形與文字底色");
+      }
     }
   };
 
   const handleStrokeWidthChange = (width: number) => {
     setStrokeWidth(width);
     if (selectedShapeId) {
-      setShapes((prev) =>
-        prev.map((s) => {
+      setShapes((prev) => {
+        const next = prev.map((s) => {
           if (s.id !== selectedShapeId) return s;
           if (s.type === "text") {
             return { ...s, strokeWidth: width, fontSize: Math.max(24, width * 6) };
           }
           return { ...s, strokeWidth: width };
-        })
-      );
+        });
+        shapesRef.current = next;
+        return next;
+      });
     }
   };
 
+  // 僅在「選取 / 移動」模式下選中並拖曳物件；繪畫模式下完全不攔截，避免干擾連續繪製
   const handleShapePointerDown = (
     e: React.PointerEvent<SVGElement>,
     shape: DrawShape
   ) => {
-    if (tool === "eraser") return;
+    if (tool !== "select") return;
+    if (e.button !== 0 && e.pointerType === "mouse") return;
 
-    // 阻止冒泡到父層 <svg>，避免在物件上點擊或雙擊時誤觸發繪製功能
     e.stopPropagation();
 
-    const now = Date.now();
-    const isDoubleTap =
-      lastTapRef.current?.id === shape.id && now - lastTapRef.current.time < 320;
-    lastTapRef.current = { id: shape.id, time: now };
-
-    // 雙擊物件：顯示可移動虛線框並進入可編輯狀態，同時取消任何繪製草稿
-    if (isDoubleTap) {
-      enterEditForShape(shape);
-      return;
-    }
-
-    // 只有在該物件已處於雙擊選取的虛線框編輯狀態時，單擊才能拖曳移動
-    if (selectedShapeId !== shape.id) return;
-
     const coords = getSvgCoords(e);
+    activePointerIdRef.current = e.pointerId;
     safeCapturePointer(e.pointerId);
 
+    setSelectedShapeId(shape.id);
     syncShapeStyleToToolbar(shape);
 
     draggingShapeRef.current = {
@@ -520,7 +544,7 @@ export default function SvgDrawerTool({
       startX: coords.x,
       startY: coords.y,
       initialShape: shape,
-      initialShapes: shapes,
+      initialShapes: shapesRef.current,
       hasMoved: false,
     };
     setDragOffset({ id: shape.id, dx: 0, dy: 0 });
@@ -528,29 +552,35 @@ export default function SvgDrawerTool({
 
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     if (tool === "eraser") return;
-    const { x, y } = getSvgCoords(e);
-    safeCapturePointer(e.pointerId);
+    if (e.button !== 0 && e.pointerType === "mouse") return;
 
-    if (selectedShapeId) {
-      setSelectedShapeId(null);
-      if (tool === "select") {
-        setTool("pen");
-        return;
-      }
+    if (isDrawingRef.current || activePointerIdRef.current !== null) {
+      resetDrawingState();
     }
 
+    const { x, y } = getSvgCoords(e);
+
     if (tool === "select") {
+      setSelectedShapeId(null);
       return;
     }
 
+    if (selectedShapeId) {
+      setSelectedShapeId(null);
+    }
+
+    activePointerIdRef.current = e.pointerId;
+    safeCapturePointer(e.pointerId);
+
     if (tool === "text") {
+      activePointerIdRef.current = null;
       const content = textInput.trim();
       if (!content) {
         flashStatus("請先在工具列輸入要放置的文字");
         return;
       }
       const newText: TextShape = {
-        id: `shape-${Date.now()}`,
+        id: createShapeId(),
         type: "text",
         x,
         y,
@@ -560,24 +590,24 @@ export default function SvgDrawerTool({
         fill: fillColor,
         strokeWidth,
       };
-      commitShapes([...shapes, newText]);
+      commitShapes([...shapesRef.current, newText]);
       return;
     }
 
-    isDrawingRef.current = true;
-    const id = `shape-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const id = createShapeId();
+    let initialDraft: DrawShape | null = null;
 
     if (tool === "pen") {
-      setDraftShape({
+      initialDraft = {
         id,
         type: "pen",
         points: [{ x, y }],
         stroke: strokeColor,
         fill: "none",
         strokeWidth,
-      });
+      };
     } else if (tool === "line") {
-      setDraftShape({
+      initialDraft = {
         id,
         type: "line",
         x1: x,
@@ -587,9 +617,9 @@ export default function SvgDrawerTool({
         stroke: strokeColor,
         fill: "none",
         strokeWidth,
-      });
+      };
     } else if (tool === "rect") {
-      setDraftShape({
+      initialDraft = {
         id,
         type: "rect",
         x,
@@ -599,9 +629,9 @@ export default function SvgDrawerTool({
         stroke: strokeColor,
         fill: fillColor,
         strokeWidth,
-      });
+      };
     } else if (tool === "circle") {
-      setDraftShape({
+      initialDraft = {
         id,
         type: "circle",
         cx: x,
@@ -610,8 +640,17 @@ export default function SvgDrawerTool({
         stroke: strokeColor,
         fill: fillColor,
         strokeWidth,
-      });
+      };
     }
+
+    if (!initialDraft) {
+      activePointerIdRef.current = null;
+      return;
+    }
+
+    isDrawingRef.current = true;
+    draftShapeRef.current = initialDraft;
+    setDraftShape(initialDraft);
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -635,47 +674,50 @@ export default function SvgDrawerTool({
       return;
     }
 
-    if (!isDrawingRef.current || !draftShape) return;
-    const { x, y } = getSvgCoords(e);
-
-    if (draftShape.type === "pen") {
-      setDraftShape({
-        ...draftShape,
-        points: [...draftShape.points, { x, y }],
-      });
-    } else if (draftShape.type === "line") {
-      setDraftShape({
-        ...draftShape,
-        x2: x,
-        y2: y,
-      });
-    } else if (draftShape.type === "rect") {
-      const startX = draftShape.x;
-      const startY = draftShape.y;
-      setDraftShape({
-        ...draftShape,
-        width: Math.abs(x - startX),
-        height: Math.abs(y - startY),
-      });
-    } else if (draftShape.type === "circle") {
-      const dx = x - draftShape.cx;
-      const dy = y - draftShape.cy;
-      setDraftShape({
-        ...draftShape,
-        r: Math.sqrt(dx * dx + dy * dy),
-      });
+    if (!isDrawingRef.current || !draftShapeRef.current) return;
+    if (
+      activePointerIdRef.current !== null &&
+      e.pointerId !== activePointerIdRef.current
+    ) {
+      return;
     }
+
+    const { x, y } = getSvgCoords(e);
+    const current = draftShapeRef.current;
+    let updated: DrawShape = current;
+
+    if (current.type === "pen") {
+      const last = current.points[current.points.length - 1];
+      if (!last || Math.hypot(x - last.x, y - last.y) >= 0.5) {
+        updated = { ...current, points: [...current.points, { x, y }] };
+      }
+    } else if (current.type === "line") {
+      updated = { ...current, x2: x, y2: y };
+    } else if (current.type === "rect") {
+      updated = {
+        ...current,
+        width: Math.abs(x - current.x),
+        height: Math.abs(y - current.y),
+      };
+    } else if (current.type === "circle") {
+      const dx = x - current.cx;
+      const dy = y - current.cy;
+      updated = { ...current, r: Math.sqrt(dx * dx + dy * dy) };
+    }
+
+    draftShapeRef.current = updated;
+    setDraftShape(updated);
   };
 
   const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
-    safeReleasePointer(e.pointerId);
-
     if (rafRef.current !== null) {
       window.cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
 
     if (draggingShapeRef.current) {
+      safeReleasePointer(e.pointerId);
+      activePointerIdRef.current = null;
       const { id, initialShape, initialShapes, hasMoved } = draggingShapeRef.current;
       const finalOffset = pendingOffsetRef.current ?? dragOffset;
       draggingShapeRef.current = null;
@@ -691,35 +733,53 @@ export default function SvgDrawerTool({
         );
         setHistory((prev) => [...prev.slice(-30), initialShapes]);
         setRedoStack([]);
-        setShapes((prev) => prev.map((s) => (s.id === id ? movedShape : s)));
+        const nextShapes = shapesRef.current.map((s) => (s.id === id ? movedShape : s));
+        shapesRef.current = nextShapes;
+        setShapes(nextShapes);
       }
       return;
     }
 
-    if (!isDrawingRef.current || !draftShape) return;
-    isDrawingRef.current = false;
+    const finishedDraft = draftShapeRef.current;
+    const wasDrawing = isDrawingRef.current;
+    resetDrawingState(e.pointerId);
+
+    if (!wasDrawing || !finishedDraft) return;
 
     const isTiny =
-      (draftShape.type === "rect" && draftShape.width < 2 && draftShape.height < 2) ||
-      (draftShape.type === "circle" && draftShape.r < 2);
+      (finishedDraft.type === "rect" &&
+        finishedDraft.width < 2 &&
+        finishedDraft.height < 2) ||
+      (finishedDraft.type === "circle" && finishedDraft.r < 2);
 
     if (!isTiny) {
-      commitShapes([...shapes, draftShape]);
+      commitShapes([...shapesRef.current, finishedDraft]);
     }
-    setDraftShape(null);
+  };
+
+  const handlePointerCancel = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    draggingShapeRef.current = null;
+    pendingOffsetRef.current = null;
+    setDragOffset(null);
+    resetDrawingState(e.pointerId);
   };
 
   const handleEraseShape = (id: string) => {
     if (tool !== "eraser") return;
     if (selectedShapeId === id) setSelectedShapeId(null);
-    commitShapes(shapes.filter((s) => s.id !== id));
+    commitShapes(shapesRef.current.filter((s) => s.id !== id));
   };
 
   const handleUndo = () => {
     if (history.length === 0) return;
     const previous = history[history.length - 1];
     setHistory((prev) => prev.slice(0, -1));
-    setRedoStack((prev) => [...prev, shapes]);
+    setRedoStack((prev) => [...prev, shapesRef.current]);
+    shapesRef.current = previous;
     setShapes(previous);
     setSelectedShapeId(null);
   };
@@ -728,13 +788,14 @@ export default function SvgDrawerTool({
     if (redoStack.length === 0) return;
     const next = redoStack[redoStack.length - 1];
     setRedoStack((prev) => prev.slice(0, -1));
-    setHistory((prev) => [...prev, shapes]);
+    setHistory((prev) => [...prev, shapesRef.current]);
+    shapesRef.current = next;
     setShapes(next);
     setSelectedShapeId(null);
   };
 
   const handleClear = () => {
-    if (shapes.length === 0) return;
+    if (shapesRef.current.length === 0) return;
     setSelectedShapeId(null);
     commitShapes([]);
     flashStatus("已清空畫布");
@@ -780,7 +841,7 @@ export default function SvgDrawerTool({
   };
 
   const renderShapeElement = (shape: DrawShape, interactive: boolean) => {
-    const isSelected = interactive && tool !== "eraser" && selectedShapeId === shape.id;
+    const isSelected = interactive && tool === "select" && selectedShapeId === shape.id;
     const activeTransform =
       interactive && dragOffset && dragOffset.id === shape.id
         ? `translate(${dragOffset.dx} ${dragOffset.dy})`
@@ -795,17 +856,17 @@ export default function SvgDrawerTool({
               handleEraseShape(shape.id);
             },
           }
-        : {
-            className: isSelected
-              ? "cursor-grab active:cursor-grabbing select-none"
-              : "select-none",
-            onPointerDown: (e: React.PointerEvent<SVGElement>) =>
-              handleShapePointerDown(e, shape),
-            onDoubleClick: (e: React.MouseEvent<SVGElement>) => {
-              e.stopPropagation();
-              enterEditForShape(shape);
-            },
-          }
+        : tool === "select"
+          ? {
+              className: isSelected
+                ? "cursor-grab active:cursor-grabbing select-none"
+                : "cursor-pointer select-none",
+              onPointerDown: (e: React.PointerEvent<SVGElement>) =>
+                handleShapePointerDown(e, shape),
+            }
+          : {
+              className: "select-none pointer-events-none",
+            }
       : {};
 
     switch (shape.type) {
@@ -814,7 +875,7 @@ export default function SvgDrawerTool({
         const hitStrokeWidth = Math.max(shape.strokeWidth + 28, 40);
         return (
           <g key={shape.id} transform={activeTransform} {...interactionProps}>
-            {interactive && (
+            {interactive && tool !== "pen" && tool !== "line" && tool !== "rect" && tool !== "circle" && tool !== "text" && (
               <path
                 d={d}
                 fill="none"
@@ -852,7 +913,7 @@ export default function SvgDrawerTool({
         const hitStrokeWidth = Math.max(shape.strokeWidth + 28, 40);
         return (
           <g key={shape.id} transform={activeTransform} {...interactionProps}>
-            {interactive && (
+            {interactive && tool !== "pen" && tool !== "line" && tool !== "rect" && tool !== "circle" && tool !== "text" && (
               <line
                 x1={shape.x1}
                 y1={shape.y1}
@@ -900,7 +961,7 @@ export default function SvgDrawerTool({
               fill={shape.fill}
               stroke={shape.stroke}
               strokeWidth={shape.strokeWidth}
-              pointerEvents="all"
+              pointerEvents={tool === "select" || tool === "eraser" ? "all" : "none"}
             />
             {isSelected && (
               <rect
@@ -928,7 +989,7 @@ export default function SvgDrawerTool({
               fill={shape.fill}
               stroke={shape.stroke}
               strokeWidth={shape.strokeWidth}
-              pointerEvents="all"
+              pointerEvents={tool === "select" || tool === "eraser" ? "all" : "none"}
             />
             {isSelected && (
               <circle
@@ -956,7 +1017,7 @@ export default function SvgDrawerTool({
               height={box.height}
               rx={box.radius}
               fill={hasBg ? shape.fill : "transparent"}
-              pointerEvents="all"
+              pointerEvents={tool === "select" || tool === "eraser" ? "all" : "none"}
             />
             <text
               x={shape.x}
@@ -989,6 +1050,7 @@ export default function SvgDrawerTool({
   };
 
   const toolItems: { id: ToolType; label: string; icon: React.ReactNode }[] = [
+    { id: "select", label: "選取", icon: <MousePointer2 className="h-3.5 w-3.5" /> },
     { id: "pen", label: "畫筆", icon: <Pencil className="h-3.5 w-3.5" /> },
     { id: "line", label: "直線", icon: <Minus className="h-3.5 w-3.5" /> },
     { id: "rect", label: "矩形", icon: <Square className="h-3.5 w-3.5" /> },
@@ -1009,6 +1071,13 @@ export default function SvgDrawerTool({
             {title}
           </h1>
           <p className="mt-1 text-sm text-slate-600">{description}</p>
+          <p className="mt-1 text-sm text-slate-600">想將自行製作的SVG轉換成貼圖嗎？快複製您的SVG程式碼並前往
+            <Link
+                  href="/sticker"
+                  className="group inline-flex items-center gap-1 text-sm text-slate-400 transition-colors hover:text-emerald-700"
+                >
+                  <span>貼圖複製工具</span>
+            </Link>並製作出專屬您自己的貼圖吧！</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
@@ -1056,13 +1125,13 @@ export default function SvgDrawerTool({
                 key={item.id}
                 type="button"
                 onClick={() => {
+                  resetDrawingState();
                   setTool(item.id);
-                  if (item.id === "eraser") setSelectedShapeId(null);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium transition ${
                   tool === item.id
                     ? "bg-slate-900 text-white"
-                    : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {item.icon}
@@ -1071,292 +1140,286 @@ export default function SvgDrawerTool({
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowGrid((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-              showGrid
-                ? "bg-emerald-50 text-emerald-700"
-                : "border border-slate-200 text-slate-600 hover:bg-slate-50"
-            }`}
-          >
-            <Grid className="h-3.5 w-3.5" />
-            網格參考線
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="flex items-center gap-2 text-xs text-slate-600">
+              <span>粗細</span>
+              <input
+                type="range"
+                min={2}
+                max={24}
+                value={strokeWidth}
+                onChange={(e) => handleStrokeWidthChange(Number(e.target.value))}
+                className="w-24 accent-emerald-600"
+              />
+              <span className="w-7 text-right font-mono text-slate-800">{strokeWidth}</span>
+            </label>
+
+            <button
+              type="button"
+              onClick={() => setShowGrid((prev) => !prev)}
+              className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-medium ${
+                showGrid
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                  : "border-slate-200 bg-white text-slate-600"
+              }`}
+            >
+              <Grid className="h-3.5 w-3.5" />
+              格線
+            </button>
+          </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-slate-100 pt-3">
-          {/* 描邊色 */}
+        <div className="mt-3.5 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-3.5">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-600">描邊</span>
-            <input
-              type="color"
-              value={strokeColor}
-              onChange={(e) => handleStrokeColorChange(e.target.value)}
-              className="h-7 w-7 cursor-pointer rounded border border-slate-200 bg-white p-0.5"
-            />
-            <div className="flex items-center gap-1">
+            <span className="text-xs text-slate-500">線條顏色</span>
+            <div className="flex items-center gap-1.5">
               {COLOR_PRESETS.map((c) => (
                 <button
-                  key={`stroke-${c}`}
+                  key={c}
                   type="button"
                   onClick={() => handleStrokeColorChange(c)}
-                  aria-label={`設定描邊色 ${c}`}
-                  className={`h-5 w-5 rounded-full border ${
-                    strokeColor === c ? "ring-2 ring-emerald-500" : "border-slate-300"
+                  aria-label={`線條顏色 ${c}`}
+                  className={`h-6 w-6 rounded-full border ${
+                    strokeColor === c ? "ring-2 ring-emerald-500 ring-offset-1" : "border-slate-300"
                   }`}
                   style={{ backgroundColor: c }}
                 />
               ))}
+              <input
+                type="color"
+                value={strokeColor}
+                onChange={(e) => handleStrokeColorChange(e.target.value)}
+                className="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0"
+              />
             </div>
           </div>
 
-          {/* 填滿色 */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-600">填滿</span>
+            <span className="text-xs text-slate-500">填滿色</span>
             <button
               type="button"
               onClick={() => handleFillColorChange("transparent")}
-              className={`rounded-md border px-2 py-1 text-[11px] font-medium ${
+              className={`rounded-lg border px-2 py-1 text-xs ${
                 fillColor === "transparent"
                   ? "border-emerald-500 bg-emerald-50 text-emerald-700"
-                  : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                  : "border-slate-200 text-slate-600"
               }`}
             >
               透明
             </button>
-            <input
-              type="color"
-              value={fillColor === "transparent" ? "#ffffff" : fillColor}
-              onChange={(e) => handleFillColorChange(e.target.value)}
-              className="h-7 w-7 cursor-pointer rounded border border-slate-200 bg-white p-0.5"
-            />
-          </div>
-
-          {/* 筆刷粗細 */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-600">
-              粗細 ({strokeWidth}px)
-            </span>
-            <input
-              type="range"
-              min={2}
-              max={24}
-              value={strokeWidth}
-              onChange={(e) => handleStrokeWidthChange(Number(e.target.value))}
-              className="w-24 accent-emerald-600"
-            />
+            <div className="flex items-center gap-1.5">
+              {COLOR_PRESETS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => handleFillColorChange(c)}
+                  aria-label={`填滿色 ${c}`}
+                  className={`h-6 w-6 rounded-full border ${
+                    fillColor === c ? "ring-2 ring-emerald-500 ring-offset-1" : "border-slate-300"
+                  }`}
+                  style={{ backgroundColor: c }}
+                />
+              ))}
+              <input
+                type="color"
+                value={fillColor === "transparent" ? "#ffffff" : fillColor}
+                onChange={(e) => handleFillColorChange(e.target.value)}
+                className="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0"
+              />
+            </div>
           </div>
 
           {(tool === "text" || selectedShape?.type === "text") && (
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-slate-600">
-                {selectedShape?.type === "text" ? "編輯文字" : "文字內容"}
-              </span>
+              <span className="text-xs text-slate-500">文字內容</span>
               <input
                 type="text"
                 value={textInput}
                 onChange={(e) => handleTextInputChange(e.target.value)}
-                placeholder="輸入要點擊放置的文字"
-                className="w-40 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                placeholder="輸入貼圖文字"
+                className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none"
               />
             </div>
           )}
-
-          {/* {selectedShape && (
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedShapeId(null);
-                if (tool === "select") setTool("pen");
-              }}
-              className="rounded-md border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
-            >
-              完成編輯
-            </button>
-          )} */}
         </div>
       </div>
 
-      {/* 主體：畫布 + 匯出設定 */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-              <span>
-                畫布尺寸：{canvasSize} × {canvasSize} px
-              </span>
-              <span>*雙點擊物件即可拖曳及編輯，點選空白處即可繼續繪製．</span>
+      {/* 主體：畫布 + 匯出區 */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <div className="flex items-center gap-2">
+              <span>畫布尺寸：</span>
+              {([512, 1024] as CanvasSize[]).map((sz) => (
+                <button
+                  key={sz}
+                  type="button"
+                  onClick={() => setCanvasSize(sz)}
+                  className={`rounded-lg px-2.5 py-1 font-medium ${
+                    canvasSize === sz
+                      ? "bg-slate-900 text-white"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  {sz}×{sz}
+                </button>
+              ))}
             </div>
 
-            <div className="relative mx-auto aspect-square w-full max-w-[560px] overflow-hidden rounded-2xl border border-slate-200 bg-[repeating-conic-gradient(#f1f5f9_0%_25%,#ffffff_0%_50%)] bg-[length:24px_24px]">
-              <svg
-                ref={svgRef}
-                viewBox={`0 0 ${canvasSize} ${canvasSize}`}
-                className="h-full w-full touch-none"
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerUp}
-              >
-                {bgMode === "white" && (
-                  <rect width={canvasSize} height={canvasSize} fill="#ffffff" />
-                )}
-                {bgMode === "slate" && (
-                  <rect
-                    width={canvasSize}
-                    height={canvasSize}
-                    rx={slateRadius}
-                    fill="#f1f5f9"
-                  />
-                )}
+            <div className="flex items-center gap-2">
+              <span>底色：</span>
+              {(
+                [
+                  { id: "transparent", label: "透明" },
+                  { id: "white", label: "白底" },
+                  { id: "slate", label: "圓角灰底" },
+                ] as { id: BgMode; label: string }[]
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setBgMode(m.id)}
+                  className={`rounded-lg px-2.5 py-1 font-medium ${
+                    bgMode === m.id
+                      ? "bg-emerald-600 text-white"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-                {showGrid && (
-                  <g stroke="#cbd5e1" strokeWidth="1" strokeDasharray="4 4" opacity="0.65">
-                    {Array.from({ length: 15 }, (_, i) => (
-                      <React.Fragment key={i}>
+          <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-slate-200 bg-[repeating-conic-gradient(#f1f5f9_0%_25%,#ffffff_0%_50%)] bg-[length:24px_24px] shadow-sm">
+            <svg
+              ref={svgRef}
+              viewBox={`0 0 ${canvasSize} ${canvasSize}`}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerCancel}
+              className={`h-full w-full touch-none ${
+                tool === "select"
+                  ? "cursor-default"
+                  : tool === "eraser"
+                    ? "cursor-cell"
+                    : tool === "text"
+                      ? "cursor-text"
+                      : "cursor-crosshair"
+              }`}
+            >
+              {bgMode === "white" && (
+                <rect width={canvasSize} height={canvasSize} fill="#ffffff" />
+              )}
+              {bgMode === "slate" && (
+                <rect
+                  width={canvasSize}
+                  height={canvasSize}
+                  rx={slateRadius}
+                  fill="#f1f5f9"
+                />
+              )}
+
+              {showGrid && (
+                <g pointerEvents="none" opacity={0.45}>
+                  {Array.from({ length: 15 }, (_, i) => i + 1).map((idx) => {
+                    const pos = idx * gridCellSize;
+                    return (
+                      <React.Fragment key={idx}>
                         <line
-                          x1={(i + 1) * gridCellSize}
+                          x1={pos}
                           y1={0}
-                          x2={(i + 1) * gridCellSize}
+                          x2={pos}
                           y2={canvasSize}
+                          stroke="#cbd5e1"
+                          strokeWidth={1}
                         />
                         <line
                           x1={0}
-                          y1={(i + 1) * gridCellSize}
+                          y1={pos}
                           x2={canvasSize}
-                          y2={(i + 1) * gridCellSize}
+                          y2={pos}
+                          stroke="#cbd5e1"
+                          strokeWidth={1}
                         />
                       </React.Fragment>
-                    ))}
-                  </g>
-                )}
+                    );
+                  })}
+                </g>
+              )}
 
-                {shapes.map((shape) => renderShapeElement(shape, true))}
-                {draftShape && renderShapeElement(draftShape, false)}
-              </svg>
-            </div>
+              {shapes.map((shape) => renderShapeElement(shape, true))}
+              {draftShape && renderShapeElement(draftShape, false)}
+            </svg>
           </div>
+
+          <p className="mt-2.5 text-xs text-slate-500">
+            提示：切換至「選取」可點選、移動或是編輯物件；按 Delete / Backspace 可刪除，Esc 取消選取。
+          </p>
         </div>
 
-        <div className="flex flex-col gap-5 lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-            <h2 className="text-sm font-semibold text-slate-900">畫布與匯出設定</h2>
+        {/* 右側匯出與 SVG 程式碼 */}
+        <div className="flex flex-col gap-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <h2 className="text-sm font-semibold text-slate-900">匯出設定</h2>
 
-            <div className="mt-4 space-y-4 text-xs">
+            <div className="mt-3 space-y-3">
               <div>
-                <label className="mb-1.5 block font-medium text-slate-600">
-                  畫布解析度
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {([512, 1024] as CanvasSize[]).map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => setCanvasSize(size)}
-                      className={`rounded-xl border py-2 font-medium transition ${
-                        canvasSize === size
-                          ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-slate-200 text-slate-600 hover:bg-slate-50"
-                      }`}
-                    >
-                      {size} × {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block font-medium text-slate-600">
-                  背景模式
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {(
-                    [
-                      { id: "transparent", label: "透明" },
-                      { id: "white", label: "純白" },
-                      { id: "slate", label: "圓角灰底" },
-                    ] as { id: BgMode; label: string }[]
-                  ).map((mode) => (
-                    <button
-                      key={mode.id}
-                      type="button"
-                      onClick={() => setBgMode(mode.id)}
-                      className={`rounded-xl border py-2 font-medium transition ${
-                        bgMode === mode.id
-                          ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-slate-200 text-slate-600 hover:bg-slate-50"
-                      }`}
-                    >
-                      {mode.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block font-medium text-slate-600">
-                  PNG 匯出尺寸
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {([512, 1024] as const).map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => setExportSize(size)}
-                      className={`rounded-xl border py-2 font-medium transition ${
-                        exportSize === size
-                          ? "border-emerald-600 bg-emerald-50 text-emerald-700"
-                          : "border-slate-200 text-slate-600 hover:bg-slate-50"
-                      }`}
-                    >
-                      {size} px
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="sticker-filename"
-                  className="mb-1.5 block font-medium text-slate-600"
-                >
-                  檔案名稱
-                </label>
+                <label className="block text-xs text-slate-500">檔案名稱</label>
                 <input
-                  id="sticker-filename"
                   type="text"
                   value={fileName}
                   onChange={(e) => setFileName(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-slate-500">PNG 匯出尺寸</span>
+                <div className="flex gap-1.5">
+                  {([512, 1024] as const).map((sz) => (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => setExportSize(sz)}
+                      className={`rounded-lg px-2.5 py-1 font-medium ${
+                        exportSize === sz
+                          ? "bg-slate-900 text-white"
+                          : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      {sz}px
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 pt-1">
                 <button
                   type="button"
                   onClick={handleDownloadSvg}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 font-medium text-white hover:bg-slate-800"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-medium text-white hover:bg-emerald-700"
                 >
-                  <Download className="h-4 w-4" />
+                  <Download className="h-3.5 w-3.5" />
                   下載 SVG
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadPng}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 font-medium text-white hover:bg-emerald-700"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-medium text-slate-800 hover:bg-slate-50"
                 >
-                  <Download className="h-4 w-4" />
+                  <Download className="h-3.5 w-3.5" />
                   下載 PNG
                 </button>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-            <div className="mb-2.5 flex items-center justify-between">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
-                <Code2 className="h-4 w-4 text-slate-500" />
+                <Code2 className="h-4 w-4 text-emerald-600" />
                 SVG 程式碼
               </div>
               <button
@@ -1372,18 +1435,17 @@ export default function SvgDrawerTool({
                 ) : (
                   <>
                     <Copy className="h-3.5 w-3.5" />
-                    複製 SVG
+                    複製
                   </>
                 )}
               </button>
             </div>
-
-            <pre className="max-h-56 overflow-auto rounded-xl bg-slate-900 p-3 text-[11px] leading-relaxed text-slate-100">
+            <pre className="mt-3 max-h-60 overflow-auto rounded-xl bg-slate-900 p-3 text-[11px] leading-relaxed text-slate-100">
               <code>{svgCode}</code>
             </pre>
           </div>
 
-          {/* <AdSlot slotId="svg-drawer-sidebar" label="側邊廣告位" className="h-28" /> */}
+          {/* <AdSlot slotId="svg-drawer-sidebar" label="贊助廣告版位" className="h-28" /> */}
         </div>
       </div>
     </div>
