@@ -220,7 +220,7 @@ async function copyStickerImage(sticker: FestivalSticker): Promise<void> {
 
 export default function FestivalStickerGallery({
   badgeText = "免登入・100% 本地儲存・一鍵複製",
-  title = "節慶貼圖庫與一鍵複製",
+  title = "免費貼圖庫與一鍵複製",
   description = "不用再佔手機空間存圖！這裡整理了新年、聖誕節、生日祝福與日常等情境貼圖與可愛企鵝插圖。只要依節日或聊天情境挑選，點一下即可一鍵複製圖片，直接貼到 LINE、IG 或 FB 留言區，免登入、免下載，隨時隨地用圖回訊超方便。",
   stickers = BUILTIN_FESTIVAL_STICKERS,
   disclaimerText = "本站提供之貼圖與祝福短句僅供日常社群分享參考；部分 App 內建瀏覽器可能限制剪貼簿寫入圖片，若複製失敗請改用外部瀏覽器開啟或下載 PNG。所有釘選與自訂貼圖僅儲存於您的瀏覽器本機（localStorage）。",
@@ -552,7 +552,7 @@ export default function FestivalStickerGallery({
             <Sparkles className="h-3.5 w-3.5 shrink-0" />
             {badgeText}
           </div>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-300">
             {title}
           </h1>
           <p className="mt-1 text-sm leading-relaxed text-slate-600">{description}</p>

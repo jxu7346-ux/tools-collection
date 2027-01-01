@@ -51,7 +51,7 @@ export const STICKERS: ToolItem[] = [
   {
     slug: "stickers",
     href: "/sticker",
-    title: "貼圖一鍵複製",
+    title: "免費貼圖一鍵複製",
     category: "節慶貼圖",
     description: "一鍵複製即可使用在Line、Facebook、Instagram等社群媒體對話匡",
     status: "active",

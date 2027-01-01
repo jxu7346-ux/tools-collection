@@ -9,6 +9,25 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "saehae-bok-mani-badeuseyo-daily-korean-quote",
+    date: "2027-01-02",
+    category: "每週一句韓文",
+    title: "새해 복 많이 받으세요！2027新年快樂韓文怎麼說？",
+    excerpt: `<div id="dailyKorean-1" class="space-y-4 text-sm leading-relaxed text-slate-600">
+  <h2><i>새해 복 많이 받으세요！</i> 2027 韓文新年賀詞解析</h2>
+  <p>
+    <strong>새해 복 많이 받으세요</strong>（羅馬拼音：<strong>Saehae bok mani badeuseyo</strong>）的中文意思是「<strong>新年快樂！</strong>」或「<strong>祝你新年福氣滿滿、萬事如意！</strong>」，直譯則為「請多多接收新年的福氣」。轉眼間已經來到 <strong>2027 年</strong>，在這裡也祝大家新的一年新年快樂、萬事如意！這句話是韓國人在元旦或農曆春節最標準、最實用的韓文新年祝福語。
+  </p>
+  <p>
+    在使用這句韓文賀詞時，可以根據對象調整語氣：對長輩、主管、同事或客戶，請使用最得體的敬語「<strong>새해 복 많이 받으세요</strong>」；如果是對關係很好的同輩朋友或晚輩，則可以改用較親切的半語「<strong>새해 복 많이 받아！</strong>（Saehae bok mani bada!）」。
+  </p>
+  <p>
+    想看更多實用韓文新年祝福語、職場敬語與賀卡回覆範本？點選以下連結以探索更多韓文祝福模板。
+  </p>
+</div>`,
+    link: "/tools/ko-wishes",
+  },
+  {
     slug: "akemashite-omedetou-gozaimasu-daily-japanese-quote",
     date: "2026-12-30",
     category: "每週一句日文",
