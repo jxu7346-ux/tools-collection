@@ -1860,62 +1860,7 @@ export default function SvgDrawerTool({
 
         {/* 右側匯出、圖層與程式碼面板 */}
         <aside className="space-y-4 lg:col-span-4">
-          <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
-            <h2 className="text-sm font-semibold text-slate-900">匯出與分享</h2>
-
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">
-                檔案名稱
-              </label>
-              <input
-                type="text"
-                value={fileName}
-                onChange={(e) => setFileName(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-900"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={handleDownloadSvg}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
-              >
-                <Download className="h-4 w-4" />
-                <span>下載 SVG</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadPng}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
-              >
-                <Download className="h-4 w-4" />
-                <span>下載 PNG</span>
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between text-xs text-slate-600">
-              <span>PNG 匯出解析度</span>
-              <div className="inline-flex rounded-lg border border-slate-200 p-0.5">
-                {([512, 1024] as const).map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => setExportSize(sz)}
-                    className={`rounded-md px-2.5 py-1 font-medium transition ${
-                      exportSize === sz
-                        ? "bg-slate-900 text-white"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    {sz}px
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* 圖層面板 */}
+                  {/* 圖層面板 */}
           <div className="space-y-2.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900">
@@ -2019,6 +1964,7 @@ export default function SvgDrawerTool({
             )}
           </div>
 
+
           <div className="space-y-2.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900">
@@ -2046,6 +1992,61 @@ export default function SvgDrawerTool({
             <pre className="max-h-64 overflow-auto rounded-xl bg-slate-950 p-3 font-mono text-[11px] leading-relaxed text-slate-100">
               <code>{svgCode}</code>
             </pre>
+          </div>
+
+            <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <h2 className="text-sm font-semibold text-slate-900">匯出與分享</h2>
+
+            <div>
+              <label className="mb-1 block text-xs font-medium text-slate-600">
+                檔案名稱
+              </label>
+              <input
+                type="text"
+                value={fileName}
+                onChange={(e) => setFileName(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-900"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={handleDownloadSvg}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+              >
+                <Download className="h-4 w-4" />
+                <span>下載 SVG</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadPng}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+              >
+                <Download className="h-4 w-4" />
+                <span>下載 PNG</span>
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between text-xs text-slate-600">
+              <span>PNG 匯出解析度</span>
+              <div className="inline-flex rounded-lg border border-slate-200 p-0.5">
+                {([512, 1024] as const).map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    onClick={() => setExportSize(sz)}
+                    className={`rounded-md px-2.5 py-1 font-medium transition ${
+                      exportSize === sz
+                        ? "bg-slate-900 text-white"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    {sz}px
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* <AdSlot slotId="svg-drawer-sidebar" label="側邊廣告版位" className="h-36 sm:h-44" /> */}
