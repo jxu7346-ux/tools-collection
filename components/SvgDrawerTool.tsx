@@ -1854,7 +1854,7 @@ export default function SvgDrawerTool({
             </span>
           </div>
              <span className="text-[11px] text-slate-400">
-              *點選『選取』則拖曳或編輯物件
+              *點選『選取』則可拖曳或編輯物件
             </span>
         </section>
 
