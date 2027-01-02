@@ -31,7 +31,7 @@ export default function AboutPage() {
         </h1>
         <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
           「叮鈴百寶箱」是一個專為日常溝通與懶人需求打造的「一鍵複製」工具中心。
-          希望在你需要快速回覆職場訊息、傳送多語系祝福，或在 LINE、IG、Threads
+          希望在你需要快速回覆職場訊息、傳送多語系祝福，或在 LINE、IG、Facebook
           等社群媒體使用貼圖與排版符號時，省去反覆打字與找圖的時間——打開網頁、點一下就能直接帶走。
         </p>
       </header>
