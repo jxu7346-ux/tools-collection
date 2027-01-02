@@ -238,5 +238,105 @@
     "variables": ["對象"],
     "template": "{對象}님, 긴 세월 동안 쌓아 올리신 업적에 박수를 보냅니다. 제2의 인생도 멋지게 펼치시길 바랍니다.",
     "translation": "{對象}，為您多年累積的成就獻上掌聲。祝您的人生第二春也精彩展開。"
+  },
+  {
+    "id": "ko-bday-4",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "暖心陪伴",
+    "title": "給遠距好友的生日祝福",
+    "variables": ["對象"],
+    "template": "{對象}님, 멀리서도 늘 응원하고 있어요! 생일 축하하고 곧 얼굴 보고 맛있는 거 먹어요.",
+    "translation": "{對象}，就算隔著距離我也一直替你加油！祝你生日快樂，希望很快能見面吃頓好吃的。"
+  },
+  {
+    "id": "ko-holiday-5",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "吉祥敬語",
+    "title": "農曆春節／說明節問候",
+    "variables": ["對象"],
+    "template": "{對象}님, 설 연휴 따뜻하게 보내시고 새해 복 가득하시길 바랍니다. 가족 모두 건강하세요!",
+    "translation": "{對象}，祝你度過溫暖的春節連假、福氣滿滿！祝全家人都健康平安。"
+  },
+  {
+    "id": "ko-holiday-6",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "輕鬆自然",
+    "title": "夏日避暑／初夏問候",
+    "variables": ["對象"],
+    "template": "{對象}님, 날씨가 많이 더워졌는데 더위 먹지 않게 조심하세요! 시원한 하루 보내세요.",
+    "translation": "{對象}，最近天氣變熱了，小心別中暑喔！祝你有個清爽的一天。"
+  },
+  {
+    "id": "ko-career-6",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "專業肯定",
+    "title": "加薪／績效肯定祝賀",
+    "variables": ["對象"],
+    "template": "{對象}님, 연봉 인상과 좋은 성과 진심으로 축하드립니다! 그동안의 노력이 빛을 발했네요.",
+    "translation": "{對象}，真心恭喜你調薪並獲得好成績！這段時間的努力終於發光了。"
+  },
+  {
+    "id": "ko-career-7",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "鼓勵敬語",
+    "title": "重要簡報／發表前加油",
+    "variables": ["對象"],
+    "template": "{對象}님, 오늘 발표도 분명 멋지게 해내실 거예요. 침착하게 준비하신 만큼 보여 주세요!",
+    "translation": "{對象}，今天的發表你一定能表現得很棒。沉著地把準備好的內容展現出來吧！"
+  },
+  {
+    "id": "ko-wedding-4",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "溫馨祝福",
+    "title": "結婚週年祝福",
+    "variables": ["對象"],
+    "template": "{對象}님, 결혼기념일을 진심으로 축하드립니다! 앞으로도 서로 아끼며 행복한 시간 쌓아 가세요.",
+    "translation": "{對象}，真心恭喜結婚週年！願你們今後也互相珍惜，累積更多幸福時光。"
+  },
+  {
+    "id": "ko-milestone-5",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "驕傲肯定",
+    "title": "資格考試／證照合格祝賀",
+    "variables": ["對象"],
+    "template": "{對象}님, 자격증 합격을 진심으로 축하드립니다! 밤샘 공부와 연습이 좋은 결실을 맺었네요.",
+    "translation": "{對象}，真心恭喜順利考取證照！那些熬夜苦讀與練習終於有了好結果。"
+  },
+  {
+    "id": "ko-milestone-6",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "暖心祝福",
+    "title": "留學／旅途啟程祝福",
+    "variables": ["對象", "地點"],
+    "template": "{對象}님, {地點}으로의 여정 안전하고 즐겁게 다녀오세요! 멋진 경험 많이 쌓고 돌아오시길 바랍니다.",
+    "translation": "{對象}，前往{地點}的旅程祝你平安又愉快！願你累積許多精彩經驗後歸來。"
+  },
+  {
+    "id": "ko-care-6",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "溫柔陪伴",
+    "title": "忙碌／熬夜後關懷",
+    "variables": ["對象"],
+    "template": "{對象}님, 요즘 밤샘이 잦으신 것 같은데 잠은 꼭 챙겨 주무세요. 오늘 하루도 수고 많으셨어요.",
+    "translation": "{對象}，看你最近好像常熬夜，一定要記得補眠喔。今天一天也辛苦了。"
+  },
+  {
+    "id": "ko-care-7",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "誠摯謝意",
+    "title": "推薦信／背書致謝",
+    "variables": ["對象"],
+    "template": "{對象}님, 기꺼이 추천해 주셔서 진심으로 감사합니다. 덕분에 큰 용기를 얻었습니다.",
+    "translation": "{對象}，非常感謝你願意替我推薦與背書，有你的支持讓我獲得很大的勇氣。"
   }
 ]

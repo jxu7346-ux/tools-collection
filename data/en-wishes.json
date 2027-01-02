@@ -538,5 +538,105 @@
     "variables": ["對象"],
     "template": "Happy Birthday, {對象}! May your year be full of great coffee, dessert with zero guilt, and good company.",
     "translation": "生日快樂，{對象}！願新的一年有好喝的咖啡、毫無負擔的甜點，還有好夥伴相伴。"
+  },
+  {
+    "id": "en-bday-10",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "自由灑脫",
+    "title": "旅行控生日祝福",
+    "variables": ["對象"],
+    "template": "Happy Birthday, {對象}! May your passport collect stamps, your itineraries stay flexible, and your days feel endless.",
+    "translation": "生日快樂，{對象}！願你的護照蓋滿戳章、行程保有彈性，每一天都像假期一樣寬廣。"
+  },
+  {
+    "id": "en-holiday-12",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "吉祥祝福",
+    "title": "農曆新年團圓賀詞",
+    "variables": ["對象"],
+    "template": "Happy Lunar New Year, {對象}! Wishing you abundant fortune, harmony at home, and good health all year round.",
+    "translation": "農曆新年快樂，{對象}！祝你財源廣進、闔家和睦，一整年都平安健康。"
+  },
+  {
+    "id": "en-holiday-13",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "自在放鬆",
+    "title": "夏至／暑假問候",
+    "variables": ["對象"],
+    "template": "Happy summer solstice, {對象}! Hope you soak up slow mornings, ocean breezes, and guilt-free downtime.",
+    "translation": "夏至快樂，{對象}！願你盡情享受慢早晨、海風吹拂，以及毫無罪惡感的放空時光。"
+  },
+  {
+    "id": "en-career-11",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "專業肯定",
+    "title": "加薪／績效肯定祝賀",
+    "variables": ["對象"],
+    "template": "Congratulations on the well-earned raise, {對象}! Your consistency and impact speak for themselves.",
+    "translation": "恭喜 {對象} 迎來實至名歸的加薪！你的穩定輸出與影響力就是最好的證明。"
+  },
+  {
+    "id": "en-career-12",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "支持同行",
+    "title": "跨領域轉行祝福",
+    "variables": ["對象"],
+    "template": "So proud of you for pivoting, {對象}! Bringing your past strengths into a new field takes real courage.",
+    "translation": "真替 {對象} 跨出轉行這一步感到驕傲！把過往優勢帶進新領域需要十足的勇氣。"
+  },
+  {
+    "id": "en-wedding-8",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "溫馨祝福",
+    "title": "蜜月旅行祝福",
+    "variables": ["對象"],
+    "template": "Have the sweetest honeymoon, {對象}! May every sunset and detour turn into a favorite memory.",
+    "translation": "祝 {對象} 擁有最甜蜜的蜜月！願每一次日落與意外繞路都變成最愛珍藏的回憶。"
+  },
+  {
+    "id": "en-milestone-8",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "驕傲肯定",
+    "title": "論文答辯／學位完成祝賀",
+    "variables": ["對象"],
+    "template": "Congratulations on defending your thesis, {對象}! You turned years of research into something truly lasting.",
+    "translation": "恭喜 {對象} 順利完成論文答辯！你把多年研究淬鍊成真正能留存的成果。"
+  },
+  {
+    "id": "en-milestone-9",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "暖心祝福",
+    "title": "搬進理想工作室／空間祝賀",
+    "variables": ["對象"],
+    "template": "Cheers to your new creative space, {對象}! May it spark focus, bold drafts, and plenty of wins.",
+    "translation": "敬 {對象} 的全新創作空間！願這裡點燃專注力、大膽草稿與滿滿好成績。"
+  },
+  {
+    "id": "en-care-11",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "溫柔陪伴",
+    "title": "失眠／熬夜後關懷",
+    "variables": ["對象"],
+    "template": "Hope you catch up on sleep soon, {對象}! Clear your calendar where you can and let yourself recharge.",
+    "translation": "希望 {對象} 很快能把睡眠補回來！能挪開的行程就先放一邊，好好充電。"
+  },
+  {
+    "id": "en-care-12",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "誠摯謝意",
+    "title": "推薦信／背書致謝",
+    "variables": ["對象"],
+    "template": "Thank you for vouching for me, {對象}! Having your endorsement gave me real confidence.",
+    "translation": "謝謝 {對象} 願意替我背書與推薦！有你的肯定讓我多了許多底氣。"
   }
 ]

@@ -238,5 +238,105 @@
     "variables": ["對象"],
     "template": "{對象}ならきっと大丈夫！これまでの努力を信じて、当日は落ち着いて力を発揮してね。",
     "translation": "如果是 {對象} 的話一定沒問題！相信自己至今的努力，當天穩住心態好好發揮喔。"
+  },
+  {
+    "id": "ja-bday-5",
+    "category": "birthday",
+    "categoryLabel": "生日祝福",
+    "tone": "暖心陪伴",
+    "title": "給遠距好友的生日祝福",
+    "variables": ["對象"],
+    "template": "{對象}、お誕生日おめでとう！離れていてもいつも応援してるよ。また近いうちに会って語ろうね。",
+    "translation": "{對象}，生日快樂！就算隔著距離也一直替你加油，希望很快能再見面聊聊。"
+  },
+  {
+    "id": "ja-holiday-6",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "溫馨團圓",
+    "title": "中秋賞月問候",
+    "variables": ["對象"],
+    "template": "{對象}さん、お月見の季節ですね。美しい月を眺めながら、穏やかで温かい夜をお過ごしください。",
+    "translation": "{對象}，又到了賞月的季節呢。願您在欣賞美景的同時，度過平靜溫暖的一晚。"
+  },
+  {
+    "id": "ja-holiday-7",
+    "category": "holiday",
+    "categoryLabel": "節日慶祝",
+    "tone": "禮貌寒暄",
+    "title": "立春／早春問候",
+    "variables": ["對象"],
+    "template": "{對象}様、春寒の候、ますますご清栄のこととお慶び申し上げます。季節の変わり目、どうぞご自愛ください。",
+    "translation": "{對象} 您好，乍暖還寒之際，祝您一切順心。換季時節，請務必多保重。"
+  },
+  {
+    "id": "ja-career-6",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "鼓勵打氣",
+    "title": "重要簡報／發表前加油",
+    "variables": ["對象"],
+    "template": "{對象}さん、明日の発表応援しております！これまでの準備が実を結びますように。",
+    "translation": "為 {對象} 明天的發表加油！願您至今的準備都能開花結果。"
+  },
+  {
+    "id": "ja-career-7",
+    "category": "career",
+    "categoryLabel": "職場與升遷",
+    "tone": "商業祝賀",
+    "title": "榮獲獎項／表揚祝賀",
+    "variables": ["對象"],
+    "template": "{對象}様、このたびのご受賞誠におめでとうございます。日頃のご研鑽の成果と深く敬意を表します。",
+    "translation": "誠摯恭喜 {對象} 榮獲此項殊榮！對您平時鑽研的成果致上深深敬意。"
+  },
+  {
+    "id": "ja-wedding-5",
+    "category": "wedding",
+    "categoryLabel": "結婚與喜事",
+    "tone": "典雅正式",
+    "title": "銀婚／長跑週年祝賀",
+    "variables": ["對象"],
+    "template": "{對象}様、結婚記念日おめでとうございます。積み重ねてこられた歳月と絆に心よりお祝い申し上げます。",
+    "translation": "祝 {對象} 結婚週年快樂！衷心慶賀兩位一路累積的歲月與深厚羈絆。"
+  },
+  {
+    "id": "ja-milestone-4",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "驕傲肯定",
+    "title": "資格考試／證照合格祝賀",
+    "variables": ["對象"],
+    "template": "{對象}さん、合格おめでとうございます！努力が形になったこと、自分のことのように嬉しいです。",
+    "translation": "恭喜 {對象} 順利考取證照！看到你的努力化為成果，我像自己考上了一樣開心。"
+  },
+  {
+    "id": "ja-milestone-5",
+    "category": "milestone",
+    "categoryLabel": "人生里程碑",
+    "tone": "暖心祝福",
+    "title": "留學／旅途啟程祝福",
+    "variables": ["對象"],
+    "template": "{對象}さん、いってらっしゃい！道中のご無事を祈りつつ、素敵な出会いがたくさんありますように。",
+    "translation": "{對象}，一路順風！祝你旅途平安，也願這趟旅程有許多美好的相遇。"
+  },
+  {
+    "id": "ja-care-4",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "溫柔陪伴",
+    "title": "忙碌／低潮時期關懷",
+    "variables": ["對象"],
+    "template": "{對象}さん、最近お忙しそうですが無理はしないでくださいね。少しでも息抜きできる時間がありますように。",
+    "translation": "{對象}，看你最近好像很忙，別太勉強自己喔。願你能有一點喘息放鬆的時間。"
+  },
+  {
+    "id": "ja-care-5",
+    "category": "care",
+    "categoryLabel": "關懷與感謝",
+    "tone": "誠摯謝意",
+    "title": "傾聽與陪伴致謝",
+    "variables": ["對象"],
+    "template": "{對象}、いつも話を聞いてくれてありがとう。あなたと話すと気持ちがすっと軽くなるよ。",
+    "translation": "{對象}，謝謝你一直願意聽我說。每次跟你聊完，心情都會輕鬆很多。"
   }
 ]
