@@ -72,7 +72,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "節慶 SVG 貼圖庫使用教學",
     excerpt: `<div id="festivalStickerIntroduction" class="space-y-6 text-sm leading-relaxed text-slate-600">
   <p>
-    想在節日或日常聊天時快速丟出可愛的企鵝貼圖，又不想自己存圖床、怕外部連結失效？<strong>叮鈴百寶箱</strong>的<strong>SVG 貼圖庫</strong>採用純向量 SVG 渲染（免外部圖檔托管），搭配<strong>一鍵複製圖片</strong>、<strong>PNG 下載</strong>與<strong>100% 本地儲存</strong>，打開就能挑圖貼上。
+    想在節日或日常聊天時快速丟出可愛的貼圖，又不想自己存圖床、怕外部連結失效？<strong>叮鈴百寶箱</strong>的<strong>SVG 貼圖庫</strong>採用純向量 SVG 渲染（免外部圖檔托管），搭配<strong>一鍵複製圖片</strong>、<strong>PNG 下載</strong>與<strong>100% 本地儲存</strong>，打開就能挑圖貼上。
   </p>
 
   <section class="space-y-2">
@@ -82,7 +82,7 @@ export const BLOG_POSTS: BlogPost[] = [
         <strong>篩選或搜尋貼圖：</strong>透過分類標籤（如：農曆春節、聖誕節、中秋節、端午節、萬聖節、生日、日常祝福）或輸入關鍵字，快速找到合適的企鵝貼圖。
       </li>
       <li>
-        <strong>一鍵複製圖片：</strong>點擊卡片上的「<strong>一鍵複製</strong>」，系統會將 SVG 轉為 PNG 寫入剪貼簿，可直接貼到 LINE、Threads、Dcard、Facebook 或 Instagram等社群媒體。若想搭配文案，可另按「<strong>短句</strong>」複製祝福語。
+        <strong>一鍵複製圖片：</strong>點擊卡片上的「<strong>一鍵複製</strong>」，系統會將 SVG 轉為 PNG 寫入剪貼簿，可直接貼到 LINE、Facebook 或 Instagram等社群媒體。若想搭配文案，可另按「<strong>短句</strong>」複製祝福語。
       </li>
       <li>
         <strong>改用 PNG 下載備援：</strong>若遇到部分 App 內建瀏覽器限制剪貼簿寫入圖片，可點選「<strong>PNG</strong>」下載後再手動傳送，或改用外部瀏覽器開啟。

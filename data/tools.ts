@@ -73,4 +73,4 @@ export const SVG_EDITOR: ToolItem[] = [
 },
 ];
 
-export const ALL_TOOLS: ToolItem[] = [...TOOLS, ...STICKERS];
+export const ALL_TOOLS: ToolItem[] = [...TOOLS, ...STICKERS, ...SVG_EDITOR];

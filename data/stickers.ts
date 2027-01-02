@@ -1,7 +1,6 @@
 export type StickerCategory =
   | "christmas"
   | "newyear"
-  | "lunar"
   | "midautumn"
   | "daily"
   | "dragonboat"
@@ -13,6 +12,9 @@ export type StickerCategory =
   | "valentine"
   | "seasonal"
   |  "work"
+  | "lantern"
+  | "children"
+  | "graduate"
 
 export interface FestivalSticker {
   id: string;
@@ -32,16 +34,16 @@ export interface StickerCategoryOption {
 }
 
 export const STICKER_CATEGORIES: StickerCategoryOption[] = [
-  { id: "all", label: "全部節慶" },
+  { id: "all", label: "全部" },
   { id: "pinned", label: "我的常用" },
   { id: "christmas", label: "聖誕節" },
-  { id: "newyear", label: "跨年／元旦" },
-  { id: "lunar", label: "農曆春節" },
+  { id: "newyear", label: "新年" },
   { id: "midautumn", label: "中秋節" },
   { id: "dragonboat", label: "端午節" },
   { id: "halloween", label: "萬聖節" },
   { id: "birthday", label: "生日" },
   { id: "daily", label: "日常生活" },
+  { id: "work", label: "職場生活" },
 ];
 
 const PENGUIN_BASE_PATH = "/stickers/penguin";
@@ -52,6 +54,1052 @@ function makePenguinSvg(fileName: string): string {
 }
 
 export const BUILTIN_FESTIVAL_STICKERS: FestivalSticker[] = [
+  {
+    id: "penguin-chiikawa-cny-happy-svg",
+    category: "newyear",
+    categoryLabel: "新年",
+    tone: "元氣鼓勵",
+    title: "新年快樂企鵝",
+    caption: "新年好！",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fef2f2"/>
+      <!-- 鞭炮飾邊 -->
+      <rect x="128" y="198" width="24" height="54" rx="8" fill="#ef4444" stroke="#3a3532" stroke-width="6"/>
+      <rect x="360" y="198" width="24" height="54" rx="8" fill="#ef4444" stroke="#3a3532" stroke-width="6"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 紅包袋 -->
+      <rect x="214" y="330" width="84" height="78" rx="12" fill="#dc2626" stroke="#3a3532" stroke-width="8"/>
+      <circle cx="256" cy="366" r="16" fill="#facc15" stroke="#3a3532" stroke-width="5"/>
+      <!-- 捧紅包小手 -->
+      <path d="M182 350 Q210 356 218 386 Q190 396 174 372 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M330 350 Q302 356 294 386 Q322 396 338 372 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">新年好！</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-wealth-svg",
+    category: "newyear",
+    categoryLabel: "新年",
+    tone: "熱血搞笑",
+    title: "招財進寶企鵝",
+    caption: "發大財！",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fefce8"/>
+      <!-- 金元寶 -->
+      <path d="M198 372 Q256 322 314 372 Q328 408 256 412 Q184 408 198 372 Z" fill="#facc15" stroke="#3a3532" stroke-width="8" stroke-linejoin="round"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="306" rx="116" ry="104" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="326" rx="86" ry="74" fill="#ffffff"/>
+      <!-- 星星眼 -->
+      <polygon points="206,246 212,258 225,258 215,266 219,278 206,271 193,278 197,266 187,258 200,258" fill="#ffe066" stroke="#3a3532" stroke-width="4"/>
+      <polygon points="306,246 312,258 325,258 315,266 319,278 306,271 293,278 297,266 287,258 300,258" fill="#ffe066" stroke="#3a3532" stroke-width="4"/>
+      <ellipse cx="176" cy="284" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="284" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="276" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 招財舉手 -->
+      <path d="M150 318 Q112 276 138 252 Q168 266 178 308 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M362 318 Q400 276 374 252 Q344 266 334 308 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">發大財！</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-lantern-svg",
+    category: "lantern",
+    categoryLabel: "元宵節",
+    tone: "療癒暖心",
+    title: "元宵提燈企鵝",
+    caption: "元宵快樂",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fff7ed"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <path d="M192 264 Q208 248 224 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <path d="M288 264 Q304 248 320 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 提燈小手 -->
+      <path d="M142 332 Q108 352 126 382 Q148 386 160 362 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M324 334 Q302 336 300 362 Q322 374 344 358 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round" transform="translate(20 0)"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <!-- 燈籠 -->
+      <ellipse cx="368" cy="338" rx="34" ry="42" fill="#f97316" stroke="#3a3532" stroke-width="8" transform="rotate(90 368 338) translate(80 30)" />
+      <line x1="336" y1="336" x2="336" y2="352" stroke="#3a3532" stroke-width="6" stroke-linecap="round" transform="translate(2 30)"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">元宵快樂</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-valentine-svg",
+    category: "valentine",
+    categoryLabel: "情人節",
+    tone: "甜甜撒嬌",
+    title: "情人愛心企鵝",
+    caption: "比心♡",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fdf2f8"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="304" rx="116" ry="102" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="322" rx="86" ry="72" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="260" r="15" fill="#3a3532"/>
+      <circle cx="201" cy="255" r="5" fill="#ffffff"/>
+      <circle cx="306" cy="260" r="15" fill="#3a3532"/>
+      <circle cx="301" cy="255" r="5" fill="#ffffff"/>
+      <ellipse cx="176" cy="284" rx="22" ry="12" fill="#ffccd5"/>
+      <ellipse cx="336" cy="284" rx="22" ry="12" fill="#ffccd5"/>
+      <ellipse cx="256" cy="274" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+       <!-- 愛心 -->
+      <path d="M256 398 Q186 352 186 312 Q186 286 212 286 Q238 286 256 312 Q274 286 300 286 Q326 286 326 312 Q326 352 256 398 Z" fill="#fb7185" stroke="#3a3532" stroke-width="8" stroke-linejoin="round"/>
+      <!-- 捧心小手 -->
+      <path d="M180 342 Q210 348 218 378 Q190 388 174 364 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M332 342 Q302 348 294 378 Q322 388 338 364 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8" transform="translate(0 -10)"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8" transform="translate(0 -10)"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">比心♡</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-childrens-svg",
+    category: "children",
+    categoryLabel: "兒童節",
+    tone: "軟萌可愛",
+    title: "兒童節快樂企鵝",
+    caption: "童心未泯",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#f0f9ff"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="16" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="16" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="21" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="21" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 舉手小翅 -->
+      <path d="M150 318 Q112 278 136 254 Q166 268 178 310 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M332 332 Q364 334 366 360 Q342 372 322 356 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+       <!-- 紙風車 -->
+      <circle cx="372" cy="226" r="24" fill="#38bdf8" stroke="#3a3532" stroke-width="6" transform="translate(-10,0)"/>
+      <line x1="372" y1="250" x2="372" y2="338" stroke="#3a3532" stroke-width="8" stroke-linecap="round" transform="translate(-10,2)"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="50" font-weight="900" fill="#3a3532" letter-spacing="4">童心未泯</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-dragonboat-svg",
+    category: "dragonboat",
+    categoryLabel: "端午節",
+    tone: "療癒暖心",
+    title: "端午吃粽子企鵝",
+    caption: "端午安康",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#f0fdf4"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <path d="M192 264 Q208 248 224 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <path d="M288 264 Q304 248 320 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 粽子 -->
+      <polygon points="256,326 308,402 204,402" fill="#22c55e" stroke="#3a3532" stroke-width="8" stroke-linejoin="round"/>
+      <!-- 捧粽小手 -->
+      <path d="M182 354 Q210 360 218 390 Q190 400 174 376 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M330 354 Q302 360 294 390 Q322 400 338 376 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="50" font-weight="900" fill="#3a3532" letter-spacing="4">端午安康</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-midautumn-svg",
+    category: "midautumn",
+    categoryLabel: "中秋節",
+    tone: "療癒暖心",
+    title: "中秋賞月企鵝",
+    caption: "中秋快樂",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fefce8"/>
+      <!-- 圓月 -->
+      <circle cx="358" cy="196" r="36" fill="#fde047" stroke="#3a3532" stroke-width="6"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 月餅 -->
+      <circle cx="256" cy="370" r="38" fill="#d97706" stroke="#3a3532" stroke-width="8"/>
+      <!-- 捧月餅小手 -->
+      <path d="M188 352 Q216 358 222 388 Q194 398 178 374 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M324 352 Q296 358 290 388 Q318 398 334 374 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="50" font-weight="900" fill="#3a3532" letter-spacing="4">中秋快樂</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-halloween-svg",
+    category: "halloween",
+    categoryLabel: "萬聖節",
+    tone: "熱血搞笑",
+    title: "萬聖南瓜企鵝",
+    caption: "不給糖！",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fff7ed"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 南瓜桶 -->
+      <ellipse cx="256" cy="374" rx="54" ry="38" fill="#f97316" stroke="#3a3532" stroke-width="8"/>
+      <rect x="246" y="324" width="20" height="18" rx="4" fill="#22c55e" stroke="#3a3532" stroke-width="6"/>
+      <!-- 提桶小手 -->
+      <path d="M180 352 Q208 358 216 388 Q188 398 172 374 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M332 352 Q304 358 296 388 Q324 398 340 374 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">不給糖！</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-xmas-svg",
+    category: "christmas",
+    categoryLabel: "聖誕節",
+    tone: "療癒暖心",
+    title: "聖誕禮物企鵝",
+    caption: "聖誕快樂！",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#f0fdf4"/>
+      <!-- 聖誕帽 -->
+      <path d="M180 226 Q256 154 336 226 Z" fill="#ef4444" stroke="#3a3532" stroke-width="8" stroke-linejoin="round"/>
+      <circle cx="336" cy="222" r="16" fill="#ffffff" stroke="#3a3532" stroke-width="6"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 禮物盒 -->
+      <rect x="214" y="334" width="84" height="72" rx="10" fill="#22c55e" stroke="#3a3532" stroke-width="8"/>
+      <line x1="256" y1="334" x2="256" y2="406" stroke="#facc15" stroke-width="10"/>
+      <!-- 捧盒小手 -->
+      <path d="M182 354 Q210 360 218 390 Q190 400 174 376 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M330 354 Q302 360 294 390 Q322 400 338 376 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">聖誕快樂！</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-nye-svg",
+    category: "newyear",
+    categoryLabel: "新年",
+    tone: "熱血搞笑",
+    title: "跨年煙火企鵝",
+    caption: "跨年啦！",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#eef2ff"/>
+      <!-- 煙火 -->
+      <circle cx="144" cy="204" r="16" fill="#f43f5e" stroke="#3a3532" stroke-width="5"/>
+      <circle cx="368" cy="204" r="16" fill="#38bdf8" stroke="#3a3532" stroke-width="5"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 星星眼 -->
+      <polygon points="206,248 212,260 225,260 215,268 219,280 206,273 193,280 197,268 187,260 200,260" fill="#ffe066" stroke="#3a3532" stroke-width="4"/>
+      <polygon points="306,248 312,260 325,260 315,268 319,280 306,273 293,280 297,268 287,260 300,260" fill="#ffe066" stroke="#3a3532" stroke-width="4"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 舉手歡呼 -->
+      <path d="M162 308 Q118 254 142 226 Q174 242 186 298 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M350 308 Q394 254 370 226 Q338 242 326 298 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">跨年啦！</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-birthday-svg",
+    category: "birthday",
+    categoryLabel: "生日",
+    tone: "甜甜撒嬌",
+    title: "生日蛋糕企鵝",
+    caption: "生日快樂",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fdf2f8"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <path d="M192 264 Q208 248 224 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <path d="M288 264 Q304 248 320 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 蛋糕與蠟燭 -->
+      <rect x="202" y="346" width="108" height="58" rx="12" fill="#f9a8d4" stroke="#3a3532" stroke-width="8"/>
+      <rect x="248" y="314" width="16" height="32" rx="4" fill="#fef08a" stroke="#3a3532" stroke-width="5"/>
+      <path d="M256 296 Q266 308 256 316 Q246 308 256 296 Z" fill="#f97316"/>
+      <!-- 捧蛋糕小手 -->
+      <path d="M174 358 Q202 364 210 392 Q182 402 166 380 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M338 358 Q310 364 302 392 Q330 402 346 380 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="50" font-weight="900" fill="#3a3532" letter-spacing="4">生日快樂</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-graduation-svg",
+    category: "graduate",
+    categoryLabel: "畢業",
+    tone: "元氣鼓勵",
+    title: "畢業快樂企鵝",
+    caption: "畢業啦！",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#eef2ff"/>
+      <!-- 學士帽 -->
+      <polygon points="256,174 348,208 256,242 164,208" fill="#1e293b" stroke="#3a3532" stroke-width="7" stroke-linejoin="round"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 畢業證書 -->
+      <rect x="210" y="346" width="92" height="44" rx="10" fill="#fef3c7" stroke="#3a3532" stroke-width="8"/>
+      <rect x="246" y="346" width="20" height="44" fill="#ef4444" stroke="#3a3532" stroke-width="5"/>
+      <!-- 捧證書小手 -->
+      <path d="M180 356 Q208 362 216 390 Q188 400 172 378 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M332 356 Q304 362 296 390 Q324 400 340 378 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">畢業啦！</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-mothersday-svg",
+    category: "mothersday",
+    categoryLabel: "母親節",
+    tone: "甜甜撒嬌",
+    title: "母親節康乃馨企鵝",
+    caption: "媽咪辛苦",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fdf2f8"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <path d="M192 264 Q208 248 224 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <path d="M288 264 Q304 248 320 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="176" cy="288" rx="21" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="21" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 康乃馨花束 -->
+      <circle cx="236" cy="350" r="24" fill="#f43f5e" stroke="#3a3532" stroke-width="7"/>
+      <circle cx="276" cy="350" r="24" fill="#fb7185" stroke="#3a3532" stroke-width="7"/>
+      <polygon points="224,368 288,368 268,408 244,408" fill="#22c55e" stroke="#3a3532" stroke-width="7" stroke-linejoin="round"/>
+      <!-- 捧花小手 -->
+      <path d="M184 358 Q212 364 220 392 Q192 402 176 380 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M328 358 Q300 364 292 392 Q320 402 336 380 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="50" font-weight="900" fill="#3a3532" letter-spacing="4">媽咪辛苦</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-fathersday-svg",
+    category: "fathersday",
+    categoryLabel: "父親節",
+    tone: "元氣鼓勵",
+    title: "父親節比讚企鵝",
+    caption: "爸比最讚",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#eff6ff"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 小領帶 -->
+      <polygon points="256,312 234,344 256,392 278,344" fill="#2563eb" stroke="#3a3532" stroke-width="7" stroke-linejoin="round"/>
+      <!-- 左手叉腰、右手比讚 -->
+      <path d="M142 332 Q108 352 126 382 Q148 386 160 362 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M332 332 Q378 320 388 286 Q408 286 404 316 Q400 356 348 362 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="50" font-weight="900" fill="#3a3532" letter-spacing="4">爸比最讚</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-clockin-svg",
+    category: "work",
+    categoryLabel: "職場生活",
+    tone: "元氣鼓勵",
+    title: "準時打卡企鵝",
+    caption: "準時打卡！",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#ecfeff"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 打卡鐘 -->
+      <rect x="210" y="332" width="92" height="72" rx="14" fill="#e2e8f0" stroke="#3a3532" stroke-width="8"/>
+      <circle cx="256" cy="368" r="18" fill="#22c55e" stroke="#3a3532" stroke-width="6"/>
+      <!-- 刷卡小手 -->
+      <path d="M172 346 Q200 352 210 384 Q182 394 164 370 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M340 346 Q312 352 302 384 Q330 394 348 370 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">準時打卡！</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-meeting-svg",
+    category: "work",
+    categoryLabel: "職場生活",
+    tone: "呆萌吐槽",
+    title: "開會放空企鵝",
+    caption: "開會放空中",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#f1f5f9"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 半瞇眼 -->
+      <circle cx="206" cy="264" r="15" fill="#ffffff" stroke="#3a3532" stroke-width="6"/>
+      <circle cx="202" cy="260" r="4.5" fill="#3a3532"/>
+      <circle cx="306" cy="264" r="15" fill="#ffffff" stroke="#3a3532" stroke-width="6"/>
+      <circle cx="310" cy="260" r="4.5" fill="#3a3532"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 會議桌牌 -->
+      <rect x="192" y="352" width="128" height="54" rx="10" fill="#fef08a" stroke="#3a3532" stroke-width="8"/>
+      <line x1="216" y1="378" x2="296" y2="378" stroke="#3a3532" stroke-width="6" stroke-linecap="round"/>
+      <!-- 托腮小手 -->
+      <path d="M168 338 Q194 344 202 374 Q176 384 158 360 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M344 338 Q318 344 310 374 Q336 384 354 360 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">開會放空中</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-revision-svg",
+    category: "work",
+    categoryLabel: "職場生活",
+    tone: "崩潰可愛",
+    title: "改稿崩潰企鵝",
+    caption: "又要改",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fff1f2"/>
+      <!-- 飛散紙團 -->
+      <circle cx="136" cy="212" r="18" fill="#ffffff" stroke="#3a3532" stroke-width="6"/>
+      <circle cx="378" cy="206" r="16" fill="#ffffff" stroke="#3a3532" stroke-width="6"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 崩潰眼 -->
+      <path d="M188 256 L220 274 M220 256 L188 274" stroke="#3a3532" stroke-width="8" stroke-linecap="round"/>
+      <path d="M292 256 L324 274 M324 256 L292 274" stroke="#3a3532" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 抓頭小手 -->
+      <path d="M150 284 Q122 250 152 234 Q180 248 178 284 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M362 284 Q390 250 360 234 Q332 248 334 284 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">又要改</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-coffee-svg",
+    category: "work",
+    categoryLabel: "職場生活",
+    tone: "社畜共鳴",
+    title: "咖啡續命企鵝",
+    caption: "續命咖",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fef3c7"/>
+      <!-- 熱氣 -->
+      <path d="M236 312 Q228 296 238 284" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+      <path d="M276 312 Q284 296 274 284" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="15" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 咖啡杯 -->
+      <rect x="214" y="330" width="84" height="76" rx="14" fill="#92400e" stroke="#3a3532" stroke-width="8"/>
+      <path d="M298 348 Q322 348 322 372 Q322 394 298 394" fill="none" stroke="#3a3532" stroke-width="8"/>
+      <!-- 捧杯小手 -->
+      <path d="M182 350 Q210 356 218 386 Q190 396 174 372 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+       <path d="M340 346 Q312 352 302 384 Q330 394 348 370 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">續命咖</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-closing-svg",
+    category: "work",
+    categoryLabel: "職場生活",
+    tone: "熱血搞笑",
+    title: "月底結帳企鵝",
+    caption: "結帳啦",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#eef2ff"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="4.5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="4.5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 計算機 -->
+      <rect x="208" y="330" width="96" height="76" rx="12" fill="#cbd5e1" stroke="#3a3532" stroke-width="8"/>
+      <rect x="224" y="344" width="64" height="20" rx="4" fill="#dcfce7" stroke="#3a3532" stroke-width="5"/>
+      <!-- 按鍵小手 -->
+      <path d="M174 352 Q202 358 212 388 Q184 398 166 374 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M338 352 Q310 358 300 388 Q328 398 346 374 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">結帳啦</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-called-svg",
+    category: "work",
+    categoryLabel: "職場生活",
+    tone: "崩潰可愛",
+    title: "被主管點名企鵝",
+    caption: "點到我",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fee2e2"/>
+      <!-- 驚嘆號 -->
+      <text x="256" y="196" text-anchor="middle" font-size="68" font-weight="900" fill="#ef4444" stroke="#3a3532" stroke-width="4">!</text>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 驚恐眼 -->
+      <circle cx="206" cy="264" r="17" fill="#ffffff" stroke="#3a3532" stroke-width="7"/>
+      <circle cx="206" cy="264" r="6" fill="#3a3532"/>
+      <circle cx="306" cy="264" r="17" fill="#ffffff" stroke="#3a3532" stroke-width="7"/>
+      <circle cx="306" cy="264" r="6" fill="#3a3532"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 僵硬舉手 -->
+      <path d="M150 324 Q114 290 136 264 Q166 278 178 316 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M362 324 Q398 290 376 264 Q346 278 334 316 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">點到我</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-lunchtime-svg",
+    category: "work",
+    categoryLabel: "職場生活",
+    tone: "療癒暖心",
+    title: "午休倒數企鵝",
+    caption: "放飯囉",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fff7ed"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <path d="M192 264 Q208 248 224 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <path d="M288 264 Q304 248 320 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 便當盒 -->
+      <rect x="198" y="336" width="116" height="68" rx="12" fill="#f97316" stroke="#3a3532" stroke-width="8"/>
+      <rect x="210" y="348" width="92" height="24" rx="6" fill="#fef9c3" stroke="#3a3532" stroke-width="5"/>
+      <!-- 捧便當小手 -->
+      <path d="M168 352 Q196 358 206 388 Q178 398 160 374 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M344 352 Q316 358 306 388 Q334 398 352 374 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">放飯囉</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-scope-svg",
+    category: "work",
+    categoryLabel: "職場生活",
+    tone: "呆萌吐槽",
+    title: "需求變更企鵝",
+    caption: "又變啦",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#faf5ff"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="4.5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="4.5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 雙手攤開 -->
+      <path d="M148 326 Q106 304 122 276 Q154 286 174 320 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M364 326 Q406 304 390 276 Q358 286 338 320 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">又變啦</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-leave-pray-svg",
+    category: "work",
+    categoryLabel: "職場生活",
+    tone: "療癒暖心",
+    title: "求准假企鵝",
+    caption: "求准假",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#f0fdf4"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 祈禱眼 -->
+      <path d="M192 264 Q208 250 224 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <path d="M288 264 Q304 250 320 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 雙手合十 -->
+      <path d="M214 342 Q256 322 256 368 Q256 404 214 384 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M298 342 Q256 322 256 368 Q256 404 298 384 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">求准假</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-friday-svg",
+    category: "work",
+    categoryLabel: "職場生活",
+    tone: "元氣鼓勵",
+    title: "週五狂喜企鵝",
+    caption: "TGIF！",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fefce8"/>
+      <!-- 彩帶星星 -->
+      <path d="M132 192 L138 206 L152 212 L138 218 L132 232 L126 218 L112 212 L126 206 Z" fill="#f43f5e" stroke="#3a3532" stroke-width="4"/>
+      <path d="M380 192 L386 206 L400 212 L386 218 L380 232 L374 218 L360 212 L374 206 Z" fill="#38bdf8" stroke="#3a3532" stroke-width="4"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 星星眼 -->
+      <polygon points="206,248 212,260 225,260 215,268 219,280 206,273 193,280 197,268 187,260 200,260" fill="#ffe066" stroke="#3a3532" stroke-width="4"/>
+      <polygon points="306,248 312,260 325,260 315,268 319,280 306,273 293,280 297,268 287,260 300,260" fill="#ffe066" stroke="#3a3532" stroke-width="4"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 高舉歡呼 -->
+      <path d="M162 308 Q118 254 142 226 Q174 242 186 298 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M350 308 Q394 254 370 226 Q338 242 326 298 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="54" font-weight="900" fill="#3a3532" letter-spacing="4">TGIF！</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-tomorrow-svg",
+    category: "daily",
+    categoryLabel: "白爛吐槽",
+    tone: "熱血搞笑",
+    title: "明天再說企鵝",
+    caption: "明再說",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fef9c3"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="4.5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="4.5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 擺手推遲 -->
+      <path d="M148 326 Q106 306 122 278 Q154 286 174 320 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M364 326 Q406 306 390 278 Q358 286 338 320 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">明再說</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-diet-tomorrow-svg",
+    category: "daily",
+    categoryLabel: "白爛吐槽",
+    tone: "療癒暖心",
+    title: "吃完再減企鵝",
+    caption: "吃飽再減肥",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#ffedd5"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <path d="M192 264 Q208 248 224 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <path d="M288 264 Q304 248 320 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 雞腿／點心 -->
+      <ellipse cx="256" cy="368" rx="46" ry="28" fill="#d97706" stroke="#3a3532" stroke-width="8" transform="rotate(-15 256 368)"/>
+      <rect x="294" y="362" width="32" height="14" rx="6" fill="#fef3c7" stroke="#3a3532" stroke-width="6" transform="rotate(-15 256 368)"/>
+      <!-- 捧點心小手 -->
+      <path d="M184 352 Q212 356 220 386 Q190 396 174 372 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M328 352 Q300 356 292 386 Q322 396 338 372 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">吃飽再減肥</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-brain-gone-svg",
+    category: "work",
+    categoryLabel: "白爛吐槽",
+    tone: "呆萌吐槽",
+    title: "腦子離家企鵝",
+    caption: "腦空空",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#f1f5f9"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 放空眼珠 -->
+      <circle cx="206" cy="264" r="15" fill="#ffffff" stroke="#3a3532" stroke-width="6"/>
+      <circle cx="202" cy="260" r="4.5" fill="#3a3532"/>
+      <circle cx="306" cy="264" r="15" fill="#ffffff" stroke="#3a3532" stroke-width="6"/>
+      <circle cx="310" cy="260" r="4.5" fill="#3a3532"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 垂手小翅 -->
+      <path d="M148 326 Q116 346 134 374 Q158 378 172 356 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M364 326 Q396 346 378 374 Q354 378 340 356 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">腦空空</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-wild-svg",
+    category: "daily",
+    categoryLabel: "白爛吐槽",
+    tone: "熱血搞笑",
+    title: "有夠扯企鵝",
+    caption: "太扯啦",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fce7f3"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 震驚大眼 -->
+      <circle cx="206" cy="264" r="18" fill="#ffffff" stroke="#3a3532" stroke-width="7"/>
+      <circle cx="206" cy="264" r="6" fill="#3a3532"/>
+      <circle cx="306" cy="264" r="18" fill="#ffffff" stroke="#3a3532" stroke-width="7"/>
+      <circle cx="306" cy="264" r="6" fill="#3a3532"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 抱臉小手 -->
+      <path d="M150 304 Q124 274 156 258 Q182 272 180 308 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M362 304 Q388 274 356 258 Q330 272 332 308 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">太扯啦</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-dont-ask-svg",
+    category: "work",
+    categoryLabel: "白爛吐槽",
+    tone: "呆萌吐槽",
+    title: "別問我企鵝",
+    caption: "別問我",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#e0e7ff"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="4.5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="4.5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 雙手一攤 -->
+      <path d="M144 326 Q104 304 122 276 Q156 286 176 320 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M368 326 Q408 304 390 276 Q356 286 336 320 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">別問我</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-guess-svg",
+    category: "daily",
+    categoryLabel: "白爛吐槽",
+    tone: "熱血搞笑",
+    title: "我猜的企鵝",
+    caption: "盲猜的",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#f0fdf4"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="4.5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="4.5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 摸下巴小手 -->
+      <path d="M142 332 Q108 352 126 382 Q148 386 160 362 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M312 326 Q284 328 282 356 Q304 370 330 354 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">盲猜的</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-haha-svg",
+    category: "daily",
+    categoryLabel: "白爛吐槽",
+    tone: "熱血搞笑",
+    title: "先笑一下企鵝",
+    caption: "哈哈哈哈",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fefce8"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 笑眼 -->
+      <path d="M190 264 Q208 244 226 264" fill="none" stroke="#3a3532" stroke-width="10" stroke-linecap="round"/>
+      <path d="M286 264 Q304 244 322 264" fill="none" stroke="#3a3532" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="176" cy="288" rx="21" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="21" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 捧肚大笑小手 -->
+      <path d="M174 344 Q206 350 218 382 Q188 392 170 368 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M338 344 Q306 350 294 382 Q324 392 342 368 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="50" font-weight="900" fill="#3a3532" letter-spacing="4">哈哈哈哈</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-glow-broke-svg",
+    category: "daily",
+    categoryLabel: "白爛吐槽",
+    tone: "社畜共鳴",
+    title: "窮到發光企鵝",
+    caption: "窮到發光",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#fffbeb"/>
+      <!-- 發光射線 -->
+      <line x1="128" y1="210" x2="156" y2="228" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
+      <line x1="384" y1="210" x2="356" y2="228" stroke="#facc15" stroke-width="8" stroke-linecap="round" transform="rotate(-59 256 256) translate(-45,-5)"/>
+      <line x1="384" y1="210" x2="356" y2="228" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 眼睛與腮紅 -->
+      <circle cx="206" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="201" cy="259" r="4.5" fill="#ffffff"/>
+      <circle cx="306" cy="264" r="14" fill="#3a3532"/>
+      <circle cx="301" cy="259" r="4.5" fill="#ffffff"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 攤手展示 -->
+      <path d="M148 326 Q106 306 122 278 Q154 286 174 320 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M364 326 Q406 306 390 278 Q358 286 338 320 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">窮到發光</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-soul-float-svg",
+    category: "work",
+    categoryLabel: "白爛吐槽",
+    tone: "崩潰可愛",
+    title: "靈魂在飄企鵝",
+    caption: "飄走囉",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#f3e8ff"/>
+      <!-- 飄浮小靈魂 -->
+      <path d="M256 144 Q282 144 282 174 L282 204 L269 194 L256 204 L243 194 L230 204 L230 174 Q230 144 256 144 Z" fill="#ffffff" stroke="#3a3532" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="248" cy="170" r="4" fill="#3a3532"/>
+      <circle cx="264" cy="170" r="4" fill="#3a3532"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 豆豆眼 -->
+      <circle cx="206" cy="266" r="10" fill="#3a3532"/>
+      <circle cx="306" cy="266" r="10" fill="#3a3532"/>
+      <ellipse cx="176" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="19" ry="10" fill="#ffccd5"/>
+      <ellipse cx="256" cy="280" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 垂手 -->
+      <path d="M148 326 Q116 346 134 374 Q158 378 172 356 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M364 326 Q396 346 378 374 Q354 378 340 356 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">飄走囉</text>
+    </svg>`,
+  },
+  {
+    id: "penguin-chiikawa-ascend-svg",
+    category: "daily",
+    categoryLabel: "白爛吐槽",
+    tone: "熱血搞笑",
+    title: "原地升天企鵝",
+    caption: "升天啦",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <circle cx="256" cy="280" r="184" fill="#e0f2fe"/>
+      <!-- 翅膀光環 -->
+      <ellipse cx="256" cy="176" rx="58" ry="14" fill="none" stroke="#facc15" stroke-width="8"/>
+      <!-- 身體 -->
+      <ellipse cx="256" cy="316" rx="116" ry="108" fill="#7c8791" stroke="#3a3532" stroke-width="10"/>
+      <ellipse cx="256" cy="336" rx="86" ry="78" fill="#ffffff"/>
+      <!-- 閉眼升天 -->
+      <path d="M192 264 Q208 276 224 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <path d="M288 264 Q304 276 320 264" fill="none" stroke="#3a3532" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="176" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="336" cy="288" rx="20" ry="11" fill="#ffccd5"/>
+      <ellipse cx="256" cy="278" rx="16" ry="9" fill="#ffb347" stroke="#3a3532" stroke-width="6"/>
+      <!-- 舉手升天 -->
+      <path d="M156 308 Q120 256 146 232 Q176 248 184 302 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M356 308 Q392 256 366 232 Q336 248 328 302 Z" fill="#7c8791" stroke="#3a3532" stroke-width="9" stroke-linejoin="round"/>
+      <!-- 腳 -->
+      <ellipse cx="208" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <ellipse cx="304" cy="422" rx="22" ry="12" fill="#ffb347" stroke="#3a3532" stroke-width="8"/>
+      <text x="256" y="96" text-anchor="middle" font-size="52" font-weight="900" fill="#3a3532" letter-spacing="4">升天啦</text>
+    </svg>`,
+  },
   {
     id: "penguin-chiikawa-whatever-svg",
     category: "daily",
@@ -1051,7 +2099,7 @@ export const BUILTIN_FESTIVAL_STICKERS: FestivalSticker[] = [
     category: "daily",
     categoryLabel: "日常反應",
     tone: "呆萌吐槽",
-    title: "蛤？黑人問號企鵝（吉伊卡哇風）",
+    title: "蛤？黑人問號企鵝",
     caption: "蛤？",
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
       <circle cx="256" cy="280" r="184" fill="#f8f6f0"/>
@@ -1964,7 +3012,7 @@ export const BUILTIN_FESTIVAL_STICKERS: FestivalSticker[] = [
   },
   {
       id: "penguin-lunar-svg",
-      category: "lunar",
+      category: "newyear",
       categoryLabel: "農曆春節",
       tone: "喜氣熱鬧",
       title: "新年快樂企鵝",
@@ -2001,7 +3049,7 @@ export const BUILTIN_FESTIVAL_STICKERS: FestivalSticker[] = [
       },
       {
       id: "penguin-lantern-svg",
-      category: "lunar",
+      category: "newyear",
       categoryLabel: "農曆春節",
       tone: "俏皮可愛",
       title: "元宵吃飽飽企鵝",
